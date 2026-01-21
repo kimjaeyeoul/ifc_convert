@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFC 뷰어 - {{ job.name }}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/ifc_viewer.css' %}">
+
+    <!-- jQuery & jstree -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.12/themes/default/style.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jstree/3.3.12/jstree.min.js"></script>
+
+    <!-- Import map for ES modules -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "{% static 'libs/three.module.js' %}",
+            "web-ifc": "{% static 'libs/ThatOpen/web-ifc-api.js' %}",
+            "openbim-components": "{% static 'libs/ThatOpen/openbim-components.js' %}"
+        }
+    }
+    </script>
+</head>
+
+<body>
+    <div class="viewer-container">
+        <!-- 좌측: 3D 뷰어 -->
+        <div class="viewer-panel">
+            <!-- 로딩 오버레이 -->
+            <div id="loading-overlay" class="loading-overlay">
+                <div>
+                    <div class="spinner"></div>
+                    <p style="margin-top: 20px; color: #666;">IFC 파일 로딩 중...</p>
+                </div>
+            </div>
+
+            <!-- 뷰어 컨트롤 -->
+            <div class="viewer-controls">
+                <button id="btn-toggle-tree" title="모델 트리" class="active">🌳 Tree</button>
+                <div class="separator"></div>
+                <button id="btn-fit-view" title="전체 보기">📐 Fit View</button>
+                <button id="btn-reset-view" title="뷰 리셋">🔄 Reset</button>
+                <a href="{% url 'job_detail' job.id %}" class="btn btn-sm btn-secondary">← 뒤로</a>
+            </div>
+
+            <!-- 트리 컨테이너 (오버레이) -->
+            <div id="model-tree-panel" class="model-tree-panel">
+                <div class="tree-header">
+                    <h6>공간 구조</h6>
+                    <button id="btn-close-tree" class="btn-close-small">×</button>
+                </div>
+                <div id="jstree-container"></div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div id="viewer-container" style="width: 100%; height: 100%;"></div>
+        </div>
+
+        <!-- 우측: 속성 패널 -->
+        <div class="properties-panel">
+            <!-- 패널 헤더 -->
+            <div class="panel-header">
+                <h5>객체 정보</h5>
+                <div class="subtitle">{{ job.name }}</div>
+            </div>
+
+            <!-- 탭 네비게이션 -->
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="tab1-tab" data-bs-toggle="tab" data-bs-target="#tab1"
+                        type="button" role="tab">공통정보</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab2-tab" data-bs-toggle="tab" data-bs-target="#tab2" type="button"
+                        role="tab">분류체계</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab3-tab" data-bs-toggle="tab" data-bs-target="#tab3" type="button"
+                        role="tab">객체규격</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab4-tab" data-bs-toggle="tab" data-bs-target="#tab4" type="button"
+                        role="tab">객체정보</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab5-tab" data-bs-toggle="tab" data-bs-target="#tab5" type="button"
+                        role="tab">내역수량</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tab6-tab" data-bs-toggle="tab" data-bs-target="#tab6" type="button"
+                        role="tab">합계</button>
+                </li>
+            </ul>
+
+            <!-- 탭 콘텐츠 -->
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="tab1" role="tabpanel">
+                    <div class="empty-state">
+                        <div class="icon">📄</div>
+                        <p>요소를 선택하세요</p>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab2" role="tabpanel">
+                    <div class="empty-state">
+                        <div class="icon">📊</div>
+                        <p>요소를 선택하세요</p>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab3" role="tabpanel">
+                    <div class="empty-state">
+                        <div class="icon">📏</div>
+                        <p>요소를 선택하세요</p>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab4" role="tabpanel">
+                    <div class="empty-state">
+                        <div class="icon">ℹ️</div>
+                        <p>요소를 선택하세요</p>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab5" role="tabpanel">
+                    <div class="empty-state">
+                        <div class="icon">📦</div>
+                        <p>요소를 선택하세요</p>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab6" role="tabpanel">
+                    <div class="empty-state">
+                        <div class="icon">∑</div>
+                        <p>로딩 중...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 글로벌 변수 -->
+    <script>
+        window.JOB_ID = {{ job.id }};
+        window.IFC_URL = "{% url 'job_download' job.id %}";
+        window.STATIC_URL = "{% static '' %}";
+    </script>
+
+    <!-- IFC 뷰어 (ES module) -->
+    <script type="module" src="{% static 'js/ifc_viewer.js' %}"></script>
+</body>
+
+</html>

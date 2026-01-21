@@ -1,0 +1,452 @@
+/**
+ * IFC 뷰어 - FragmentHighlighter 없이 직접 선택 구현
+ */
+
+import * as THREE from 'three';
+import * as OBC from 'openbim-components';
+
+class IFCViewer {
+    constructor(options = {}) {
+        this.container = document.getElementById('viewer-container');
+        this.jobId = options.jobId;
+        this.ifcUrl = options.ifcUrl;
+
+        this.components = null;
+        this.fragments = null;
+        this.ifcLoader = null;
+        this.model = null;
+
+        // 직접 선택 관리
+        this.raycaster = new THREE.Raycaster();
+        this.mouse = new THREE.Vector2();
+        this.selectedMesh = null;
+        this.selectedMaterial = null;
+    }
+
+    async init() {
+        console.log('✅ IFC Viewer 초기화 중...');
+
+        try {
+            this.components = new OBC.Components();
+
+            this.components.scene = new OBC.SimpleScene(this.components);
+            this.components.scene.setup();
+            this.components.scene.get().background = new THREE.Color(0xf0f0f0);
+
+            this.components.renderer = new OBC.SimpleRenderer(this.components, this.container);
+            this.components.camera = new OBC.SimpleCamera(this.components);
+            this.components.camera.controls.setLookAt(10, 10, 10, 0, 0, 0);
+            this.components.raycaster = new OBC.SimpleRaycaster(this.components);
+
+            this.components.init();
+
+            this.fragments = new OBC.FragmentManager(this.components);
+
+            this.ifcLoader = new OBC.FragmentIfcLoader(this.components);
+            this.ifcLoader.settings.wasm = {
+                path: window.STATIC_URL + "libs/ThatOpen/",
+                absolute: false
+            };
+            this.ifcLoader.settings.webIfc.COORDINATE_TO_ORIGIN = true;
+            this.ifcLoader.settings.webIfc.OPTIMIZE_PROFILES = true;
+
+            const grid = new OBC.SimpleGrid(this.components);
+
+            // 마우스 이벤트 설정
+            this.setupMouseEvents();
+
+            console.log('✅ Components 초기화 완료');
+
+            if (this.ifcUrl) {
+                await this.loadIFC(this.ifcUrl);
+            }
+
+            this.loadSummary();
+
+        } catch (error) {
+            console.error('❌ 초기화 실패:', error);
+            this.showLoading(false);
+            alert('뷰어 초기화 실패: ' + error.message);
+        }
+    }
+
+    setupMouseEvents() {
+        const canvas = this.container.querySelector('canvas');
+        if (!canvas) {
+            console.warn('Canvas not found');
+            return;
+        }
+
+        canvas.addEventListener('click', (event) => {
+            const rect = canvas.getBoundingClientRect();
+            this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+            this.raycaster.setFromCamera(this.mouse, this.components.camera.get());
+
+            if (this.model) {
+                const intersects = this.raycaster.intersectObjects(this.model.children, true);
+
+                if (intersects.length > 0) {
+                    const mesh = intersects[0].object;
+                    this.selectElement(mesh);
+                } else {
+                    this.clearSelection();
+                }
+            }
+        });
+    }
+
+    selectElement(mesh) {
+        // 이전 선택 해제
+        this.clearSelection();
+
+        // 새로운 선택
+        this.selectedMesh = mesh;
+        this.selectedMaterial = mesh.material;
+
+        // 하이라이트 (색상 변경)
+        if (mesh.material) {
+            const highlightMaterial = mesh.material.clone();
+            highlightMaterial.color.setHex(0x00ff00); // 초록색
+            highlightMaterial.emissive = new THREE.Color(0x004400);
+            mesh.material = highlightMaterial;
+        }
+
+        // ExpressID 가져오기
+        const expressID = mesh.uuid; // 일단 UUID 사용
+        console.log('📍 선택된 객체:', mesh);
+        console.log('📍 UUID:', expressID);
+
+        // FragmentMesh인 경우 expressID 속성 확인
+        if (mesh.expressID !== undefined) {
+            console.log('📍 ExpressID:', mesh.expressID);
+            this.loadProperties(mesh.expressID);
+        } else if (mesh.geometry && mesh.geometry.attributes && mesh.geometry.attributes.expressID) {
+            // Geometry의 expressID attribute 확인
+            const expressIDs = mesh.geometry.attributes.expressID.array;
+            if (expressIDs && expressIDs.length > 0) {
+                const firstExpressID = expressIDs[0];
+                console.log('📍 ExpressID (from geometry):', firstExpressID);
+                this.loadProperties(firstExpressID);
+            }
+        } else {
+            console.warn('ExpressID를 찾을 수 없습니다');
+            // 임시로 탭만 업데이트
+            this.updateTab1({ Name: mesh.name || 'Unknown', Class: mesh.type });
+        }
+    }
+
+    clearSelection() {
+        if (this.selectedMesh && this.selectedMaterial) {
+            if (this.selectedMesh.material && this.selectedMesh.material.color) {
+                this.selectedMesh.material.color.copy(this.selectedMaterial);
+            }
+            this.selectedMesh = null;
+            this.selectedMaterial = null;
+        }
+        this.clearTabs();
+    }
+
+    async loadIFC(url) {
+        this.showLoading(true);
+
+        try {
+            console.log('📥 IFC 파일 다운로드 중:', url);
+
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error('IFC 파일 다운로드 실패');
+            }
+
+            const data = await response.arrayBuffer();
+            const buffer = new Uint8Array(data);
+
+            console.log('✅ 다운로드 완료:', buffer.length, 'bytes');
+            console.log('🔄 IFC 파싱 중...');
+
+            this.model = await this.ifcLoader.load(buffer);
+
+            console.log('✅ IFC 로드 완료');
+            console.log('📊 Children count:', this.model.children.length);
+
+            this.components.scene.get().add(this.model);
+
+            // Bounding Box 계산
+            const bbox = new THREE.Box3().setFromObject(this.model);
+            const size = new THREE.Vector3();
+            bbox.getSize(size);
+            const center = new THREE.Vector3();
+            bbox.getCenter(center);
+
+            console.log('📏 Bounding Box:', { size, center });
+
+            // 모델이 너무 작으면 스케일 조정
+            const maxDim = Math.max(size.x, size.y, size.z);
+            if (maxDim < 1.0) {
+                const scaleFactor = 100;
+                this.model.scale.set(scaleFactor, scaleFactor, scaleFactor);
+                console.log(`⚠️ 모델이 너무 작습니다 (${maxDim.toFixed(3)}m). ${scaleFactor}배 확대합니다.`);
+
+                const newBbox = new THREE.Box3().setFromObject(this.model);
+                newBbox.getSize(size);
+                newBbox.getCenter(center);
+                console.log('📏 스케일 조정 후 크기:', size);
+            }
+
+            // 카메라 조정
+            try {
+                const fragmentBbox = new OBC.FragmentBoundingBox(this.components);
+                fragmentBbox.add(this.model);
+                const fbbox = fragmentBbox.getMesh();
+                fragmentBbox.reset();
+                this.components.camera.controls.fitToSphere(fbbox, true);
+                console.log('✅ 카메라 조정 완료');
+            } catch (e) {
+                console.warn('⚠️ FragmentBoundingBox 실패, 수동 조정:', e);
+                const maxDim2 = Math.max(size.x, size.y, size.z);
+                const distance = maxDim2 * 2;
+                this.components.camera.controls.setLookAt(
+                    center.x + distance, center.y + distance, center.z + distance,
+                    center.x, center.y, center.z
+                );
+            }
+
+            this.showLoading(false);
+            console.log('🎉 IFC 뷰어 준비 완료!');
+
+        } catch (error) {
+            console.error('❌ IFC 로딩 실패:', error);
+            this.showLoading(false);
+            alert('IFC 파일 로드 실패: ' + error.message);
+        }
+    }
+
+    async loadProperties(expressID) {
+        try {
+            const apiUrl = `/api/jobs/${this.jobId}/elements/${expressID}/properties/`;
+            const response = await fetch(apiUrl);
+
+            if (!response.ok) {
+                console.warn('속성 조회 실패');
+                return;
+            }
+
+            const data = await response.json();
+            console.log('✅ 속성 데이터:', data);
+
+            this.updateAllTabs(data);
+
+        } catch (error) {
+            console.error('속성 로딩 실패:', error);
+        }
+    }
+
+    updateAllTabs(data) {
+        this.updateTab1(data.common || {});
+        this.updateTab2(data.classification);
+        this.updateTab3(data.specification || {});
+        this.updateTab4(data.information || {});
+        this.updateTab5(data.quantities || {});
+    }
+
+    updateTab1(data) {
+        const html = `
+            <table class="property-table">
+                <tbody>
+                    <tr><th>Name</th><td>${this.escapeHtml(data.Name || '-')}</td></tr>
+                    <tr><th>Tag</th><td><span class="badge bg-primary">${this.escapeHtml(data.Tag || '-')}</span></td></tr>
+                    <tr><th>Class</th><td>${this.escapeHtml(data.Class || '-')}</td></tr>
+                    <tr><th>ObjectType</th><td>${this.escapeHtml(data.ObjectType || '-')}</td></tr>
+                    <tr><th>GlobalId</th><td><code>${this.escapeHtml(data.GlobalId || '-')}</code></td></tr>
+                    <tr><th>ExpressID</th><td><code>${data.ExpressID || '-'}</code></td></tr>
+                </tbody>
+            </table>
+        `;
+        document.getElementById('tab1').innerHTML = html;
+    }
+
+    updateTab2(data) {
+        if (!data) {
+            document.getElementById('tab2').innerHTML = '<div class="empty-state"><p>분류 정보 없음</p></div>';
+            return;
+        }
+
+        const levels = [
+            { key: '업무분야', label: 'Lv1: 업무분야' },
+            { key: '시설분류대', label: 'Lv2: 시설분류(대)' },
+            { key: '시설분류중', label: 'Lv3: 시설분류(중)' },
+            { key: '시설분류소', label: 'Lv4: 시설분류(소)' },
+            { key: '대공종', label: 'Lv5: 대공종' },
+            { key: '중공종', label: 'Lv6: 중공종' },
+            { key: '소공종', label: 'Lv7: 소공종' }
+        ];
+
+        let html = '<div class="classification-tree">';
+        levels.forEach(level => {
+            const value = data[level.key] || '-';
+            html += `
+                <div class="classification-level">
+                    <div class="level-label">${level.label}</div>
+                    <div class="level-value">${this.escapeHtml(value)}</div>
+                </div>
+            `;
+        });
+
+        if (data._identification) {
+            html += `<div class="classification-code"><strong>분류 코드:</strong> <code>${this.escapeHtml(data._identification)}</code></div>`;
+        }
+
+        html += '</div>';
+        document.getElementById('tab2').innerHTML = html;
+    }
+
+    updateTab3(data) {
+        if (!data || Object.keys(data).length === 0) {
+            document.getElementById('tab3').innerHTML = '<div class="empty-state"><p>속성 정보 없음</p></div>';
+            return;
+        }
+
+        let html = '';
+        for (const [psetName, properties] of Object.entries(data)) {
+            html += `<div class="pset-group"><div class="pset-title">${this.escapeHtml(psetName)}</div><table class="property-table"><tbody>`;
+            for (const [propName, propValue] of Object.entries(properties)) {
+                html += `<tr><th>${this.escapeHtml(propName)}</th><td>${this.escapeHtml(String(propValue))}</td></tr>`;
+            }
+            html += '</tbody></table></div>';
+        }
+
+        document.getElementById('tab3').innerHTML = html;
+    }
+
+    updateTab4(data) {
+        const html = `
+            <table class="property-table">
+                <tbody>
+                    <tr><th>Type</th><td>${this.escapeHtml(data.Type || '-')}</td></tr>
+                    <tr><th>Has Placement</th><td>${data.HasPlacement ? '✓' : '✗'}</td></tr>
+                </tbody>
+            </table>
+        `;
+        document.getElementById('tab4').innerHTML = html;
+    }
+
+    updateTab5(data) {
+        if (!data || Object.keys(data).length === 0) {
+            document.getElementById('tab5').innerHTML = '<div class="empty-state"><p>수량 정보 없음</p></div>';
+            return;
+        }
+
+        let html = '<table class="property-table"><tbody>';
+        for (const [qtyName, qtyValue] of Object.entries(data)) {
+            html += `<tr><th>${this.escapeHtml(qtyName)}</th><td>${qtyValue.toFixed(3)}</td></tr>`;
+        }
+        html += '</tbody></table>';
+        document.getElementById('tab5').innerHTML = html;
+    }
+
+    updateTab6(data) {
+        if (!data || !data.quantities || Object.keys(data.quantities).length === 0) {
+            document.getElementById('tab6').innerHTML = '<div class="empty-state"><p>수량 데이터 없음</p></div>';
+            return;
+        }
+
+        let html = '<div class="p-3"><h6>수량 합계</h6><table class="table table-sm table-bordered"><thead class="table-light"><tr><th>항목</th><th>합계</th><th>개수</th><th>평균</th><th>단위</th></tr></thead><tbody>';
+
+        const unitMap = { 'Length': 'm', 'GrossArea': 'm²', 'NetVolume': 'm³', 'Weight': 'kg' };
+        const nameMap = { 'Length': '길이', 'GrossArea': '면적', 'NetVolume': '부피', 'Weight': '무게' };
+
+        for (const [qtyName, qtyData] of Object.entries(data.quantities)) {
+            const displayName = nameMap[qtyName] || qtyName;
+            const unit = unitMap[qtyName] || '';
+            html += `<tr><td>${displayName}</td><td><strong>${qtyData.total.toFixed(2)}</strong></td><td>${qtyData.count}</td><td>${qtyData.average.toFixed(2)}</td><td>${unit}</td></tr>`;
+        }
+
+        html += '</tbody></table>';
+
+        if (data.type_counts && Object.keys(data.type_counts).length > 0) {
+            html += `<h6 class="mt-4">타입별 요소 개수</h6><p class="text-muted small">총 ${data.total_elements}개 요소</p><table class="table table-sm table-bordered"><thead class="table-light"><tr><th>IFC 타입</th><th>개수</th></tr></thead><tbody>`;
+            const sortedTypes = Object.entries(data.type_counts).sort((a, b) => b[1] - a[1]).slice(0, 15);
+            for (const [type, count] of sortedTypes) {
+                html += `<tr><td><code>${this.escapeHtml(type)}</code></td><td>${count}</td></tr>`;
+            }
+            html += '</tbody></table>';
+        }
+
+        html += '</div>';
+        document.getElementById('tab6').innerHTML = html;
+    }
+
+    async loadSummary() {
+        try {
+            const apiUrl = `/api/jobs/${this.jobId}/summary/`;
+            const response = await fetch(apiUrl);
+
+            if (!response.ok) {
+                throw new Error('합계 조회 실패');
+            }
+
+            const data = await response.json();
+            console.log('✅ 수량 합계:', data);
+
+            this.updateTab6(data);
+
+        } catch (error) {
+            console.error('합계 로딩 실패:', error);
+            document.getElementById('tab6').innerHTML = '<div class="empty-state"><p>합계 정보를 로드할 수 없습니다</p></div>';
+        }
+    }
+
+    clearTabs() {
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById(`tab${i}`).innerHTML = '<div class="empty-state"><p>요소를 선택하세요</p></div>';
+        }
+    }
+
+    fitToView() {
+        if (this.model) {
+            try {
+                const fragmentBbox = new OBC.FragmentBoundingBox(this.components);
+                fragmentBbox.add(this.model);
+                const bbox = fragmentBbox.getMesh();
+                fragmentBbox.reset();
+                this.components.camera.controls.fitToSphere(bbox, true);
+                console.log('✅ Fit to view 완료');
+            } catch (e) {
+                console.warn('Fit to view 실패:', e);
+            }
+        }
+    }
+
+    showLoading(show) {
+        const overlay = document.getElementById('loading-overlay');
+        if (overlay) {
+            overlay.classList.toggle('hidden', !show);
+        }
+    }
+
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+}
+
+// 뷰어 초기화
+let viewer = null;
+document.addEventListener('DOMContentLoaded', async () => {
+    viewer = new IFCViewer({
+        jobId: window.JOB_ID,
+        ifcUrl: window.IFC_URL
+    });
+
+    await viewer.init();
+
+    document.getElementById('btn-fit-view')?.addEventListener('click', () => viewer.fitToView());
+    document.getElementById('btn-reset-view')?.addEventListener('click', () => {
+        viewer.components.camera.controls.setLookAt(10, 10, 10, 0, 0, 0);
+    });
+
+    window.viewer = viewer;
+    console.log('💡 window.viewer로 뷰어 접근 가능');
+});

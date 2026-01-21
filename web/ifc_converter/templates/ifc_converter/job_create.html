@@ -1,0 +1,92 @@
+{% extends 'ifc_converter/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}새 작업 만들기 - IFC-UP{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> 새 변환 작업 만들기</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.input_file.id_for_label }}" class="form-label">
+                            {{ form.input_file.label }}
+                        </label>
+                        {{ form.input_file }}
+                        <div class="form-text">{{ form.input_file.help_text }}</div>
+                        {% if form.input_file.errors %}
+                        <div class="text-danger">{{ form.input_file.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.csv_file.id_for_label }}" class="form-label">
+                            {{ form.csv_file.label }}
+                        </label>
+                        {{ form.csv_file }}
+                        <div class="form-text">{{ form.csv_file.help_text }}</div>
+                        {% if form.csv_file.errors %}
+                        <div class="text-danger">{{ form.csv_file.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.xml_file.id_for_label }}" class="form-label">
+                            {{ form.xml_file.label }}
+                        </label>
+                        {{ form.xml_file }}
+                        <div class="form-text">{{ form.xml_file.help_text }}</div>
+                        {% if form.xml_file.errors %}
+                        <div class="text-danger">{{ form.xml_file.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.delimiter.id_for_label }}" class="form-label">
+                            {{ form.delimiter.label }}
+                        </label>
+                        {{ form.delimiter }}
+                        <div class="form-text">{{ form.delimiter.help_text }}</div>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        {{ form.keep_old_storeys }}
+                        <label class="form-check-label" for="{{ form.keep_old_storeys.id_for_label }}">
+                            {{ form.keep_old_storeys.label }}
+                        </label>
+                        <div class="form-text">{{ form.keep_old_storeys.help_text }}</div>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> 작업 생성
+                        </button>
+                        <a href="{% url 'job_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> 취소
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 안내 -->
+        <div class="alert alert-info mt-4">
+            <h6><i class="bi bi-info-circle"></i> 변환 프로세스</h6>
+            <ol class="mb-0">
+                <li>IFC 파일과 선택적으로 CSV 파일을 업로드합니다</li>
+                <li>작업이 생성되면 상세 페이지에서 변환을 시작할 수 있습니다</li>
+                <li>변환 진행 상황을 실시간으로 확인할 수 있습니다</li>
+                <li>완료 후 변환된 파일을 다운로드할 수 있습니다</li>
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

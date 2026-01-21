@@ -1,0 +1,132 @@
+{% extends 'ifc_converter/base.html' %}
+
+{% block title %}작업 목록 - IFC-UP{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-list-task"></i> 변환 작업 목록</h1>
+    <a href="{% url 'job_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-circle"></i> 새 작업 만들기
+    </a>
+</div>
+
+<!-- 상태 필터 -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">필터</h5>
+        <div class="btn-group" role="group">
+            <a href="{% url 'job_list' %}"
+                class="btn btn-outline-secondary {% if not status_filter %}active{% endif %}">
+                전체
+            </a>
+            {% for status, display in status_choices %}
+            <a href="?status={{ status }}"
+                class="btn btn-outline-secondary {% if status_filter == status %}active{% endif %}">
+                {{ display }}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- 작업 목록 테이블 -->
+{% if jobs %}
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>파일명</th>
+                <th>상태</th>
+                <th>진행률</th>
+                <th>매핑률</th>
+                <th>생성일시</th>
+                <th>작업</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>#{{ job.pk }}</td>
+                <td>
+                    <i class="bi bi-file-earmark"></i> {{ job.get_input_filename }}
+                </td>
+                <td>
+                    <span class="badge bg-{{ job.get_status_display_class }}">
+                        {{ job.get_status_display }}
+                    </span>
+                </td>
+                <td>
+                    {% if job.status == 'processing' %}
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated"
+                            style="width: {{ job.progress }}%">
+                            {{ job.progress }}%
+                        </div>
+                    </div>
+                    {% elif job.status == 'completed' %}
+                    <span class="text-success"><i class="bi bi-check-circle"></i> 완료</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if job.mapping_rate %}
+                    <span class="badge bg-info">{{ job.mapping_rate|floatformat:1 }}%</span>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td>{{ job.created_at|date:"Y-m-d H:i" }}</td>
+                <td>
+                    <a href="{% url 'job_detail' job.pk %}" class="btn btn-sm btn-outline-primary" title="상세보기">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    {% if job.status == 'completed' and job.output_file %}
+                    <a href="{% url 'job_download' job.pk %}" class="btn btn-sm btn-outline-success" title="다운로드">
+                        <i class="bi bi-download"></i>
+                    </a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<nav>
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page=1{% if status_filter %}&status={{ status_filter }}{% endif %}">처음</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link"
+                href="?page={{ page_obj.previous_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}">이전</a>
+        </li>
+        {% endif %}
+
+        <li class="page-item active">
+            <span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        </li>
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link"
+                href="?page={{ page_obj.next_page_number }}{% if status_filter %}&status={{ status_filter }}{% endif %}">다음</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link"
+                href="?page={{ page_obj.paginator.num_pages }}{% if status_filter %}&status={{ status_filter }}{% endif %}">마지막</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+{% else %}
+<div class="alert alert-info text-center">
+    <i class="bi bi-info-circle"></i> 작업이 없습니다. 새 작업을 만들어보세요!
+</div>
+{% endif %}
+{% endblock %}

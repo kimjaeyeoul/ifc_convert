@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<exchange xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://download.autodesk.com/us/navisworks/schemas/nw-exchange-12.0.xsd" units="m" filename="소형샘플_모델 작성_정상.nwd" filepath="\\Dx_development\d\dev\0.Navisworks\8.샘플 파일\nwd">
+  <selectionsets>
+    <viewfolder name="[객체정보별 모델분류 (Level 7)]_모델 작성_정상_WBS" guid="ed4b6496-c9ae-4407-8b17-2b8c05516e51">
+      <viewfolder name="(C) 단지조성" guid="771ec14b-9b90-47ca-8685-237803d01aa8">
+        <viewfolder name="(02) 토공시설" guid="e6f8028f-57dd-4043-b5e3-3633ffd6bcd9">
+          <viewfolder name="(02A2) 토공시설-공동주택용지" guid="6fc58cc3-516b-46d3-8028-1e96bffe9b36">
+            <viewfolder name="(B160) 블럭16(공동A-1)" guid="ce85d87c-0d13-4f85-bd8e-1887ab01d073">
+              <viewfolder name="(A1) 단지토공(블록)" guid="6269a513-1c1b-41b1-a5db-e251d86c66e8">
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="780eaa78-3e63-412d-ba4f-c6a364f959eb"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B360) 블럭36(공동A-2)" guid="dfa83bdc-0692-4141-b434-3f5f7876f743">
+              <viewfolder name="(A1) 단지토공(블록)" guid="1b495392-a4e3-4c01-ad5d-6e19ba85ef6f">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="25a44626-44e1-493b-b284-dfe997952e00"/>
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="a156533f-ee7c-4489-a2a4-a10ffd106961"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02F1) 토공시설-공원" guid="a7cd4d0f-ae8f-46e8-941b-49d4302d3925">
+            <viewfolder name="(B390) 블럭39(문화1)" guid="bf63fe0a-b3ac-4003-92a0-a1fc71a7654f">
+              <viewfolder name="(A1) 단지토공(블록)" guid="24d2a9b4-7d0c-4232-95a2-60487cafaeb0">
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="a2a0f952-c11d-496d-a8a6-22a6558b9b43"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B430) 블럭43" guid="1f0c9d45-2e7d-4e9c-874d-8f2ef7c3672b">
+              <viewfolder name="(A1) 단지토공(블록)" guid="bc4b6522-bafb-476a-b631-b04982f4b508">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="311ab88c-9a82-4013-9434-08c35742bcd1"/>
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="35a38128-9094-4c09-8599-62ef80a2863a"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B440) 블럭44" guid="7e22dc5e-9e28-4660-b38f-14db40a88ac7">
+              <viewfolder name="(A1) 단지토공(블록)" guid="4fc2a1c6-2996-4f72-8b62-e425e89b6fc5">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="e0765ad3-4cc6-4b03-9e58-eb3fbf548c60"/>
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="f55e0988-8dbf-438d-b579-143b8a3b1ec5"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02F4) 토공시설-완충녹지" guid="9f98b1ba-3bb3-4e56-baa7-26debf5e76fc">
+            <viewfolder name="(B390) 블럭39(문화1)" guid="d10f1a42-fb5e-4268-8966-b687de6742ba">
+              <viewfolder name="(A1) 단지토공(블록)" guid="839492f0-c978-4629-9e29-2768868d4405">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="f97fb0b7-b603-4cd6-8a92-1e75c48673de"/>
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="0a25f361-5492-4554-892d-c13005470af8"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02G1) 토공시설-유치원" guid="cf354fdc-922b-49aa-9c2b-44f540e71d0f">
+            <viewfolder name="(B390) 블럭39(문화1)" guid="61f2d4be-e2f8-46a8-82ac-e5f861b93060">
+              <viewfolder name="(A1) 단지토공(블록)" guid="38cf7ddb-e516-46e7-9cfe-f29ecd53e196">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="7e851993-384a-4b4c-b697-89abea8a2e7a"/>
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="350a93d4-0307-423d-90ab-798e974b5f9d"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02G2) 토공시설-초등학교" guid="ea737454-4a84-406a-833a-d3e917a05d50">
+            <viewfolder name="(B390) 블럭39(문화1)" guid="b55374c3-bfca-4b9b-a021-b256d7ccf628">
+              <viewfolder name="(A1) 단지토공(블록)" guid="6544fdf1-5e18-460d-b8a7-7354ef356263">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="ddba52d5-276c-4b46-8c9c-0f7b521e2f55"/>
+                <viewfolder name="(A7) 단지토공(블록)-흙쌓기" guid="d53f1328-f3cf-4437-ad6d-46bf9ae13b35"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02J4) 토공시설-체육시설용지" guid="4a538496-8d51-4fba-810e-c2ab0bb01d1b">
+            <viewfolder name="(B430) 블럭43" guid="c8945fba-00ae-483e-b59c-f91bebf20c5a">
+              <viewfolder name="(A1) 단지토공(블록)" guid="e7d35543-879c-4235-b85e-115f9f4052ca">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="49d508d6-e221-44d9-a4fc-38d5440c204b"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02J6) 토공시설-종교시설용지" guid="54207a9b-7bb8-4831-af41-01c9a65a70b6">
+            <viewfolder name="(B430) 블럭43" guid="d8ecb55d-ebe5-4124-bbaa-7b0d593bb433">
+              <viewfolder name="(A1) 단지토공(블록)" guid="4e1c442d-93b6-404d-9e77-fd49f8ab3fd4">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="ba1de804-a544-47ed-ba86-b8730163d373"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02K1) 토공시설-복합용지" guid="37409fcd-2a12-483f-9726-927c3decfbc5">
+            <viewfolder name="(B430) 블럭43" guid="b5443f14-318f-42c0-8207-be32cea01b31">
+              <viewfolder name="(A1) 단지토공(블록)" guid="e5bf1281-0da6-43ad-8614-18bbbe5341a0">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="4338eb5e-b456-4e14-b711-d5f5552417f7"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02K2) 토공시설-저류지" guid="22f3ea1b-e9e8-41a0-a304-294fe2356f91">
+            <viewfolder name="(R002) 제2저류지" guid="be2bd087-8b1e-40c1-a0d0-113536d56d71">
+              <viewfolder name="(A1) 단지토공(블록)" guid="fdc91c71-dde5-47a8-bcc1-7bbc6b2ea3dd">
+                <viewfolder name="(A3) 단지토공(블록)-흙깎기" guid="edc38541-d3ea-457f-992b-7550f845c1c3"/>
+              </viewfolder>
+              <viewfolder name="(L1) 저류지토공" guid="5738a216-265d-4551-ac6d-8109b9fc8278">
+                <viewfolder name="(L1) 저류지토공-터파기" guid="a6e7ea3f-dd89-4323-ab38-f6e9392b5f8c"/>
+                <viewfolder name="(L2) 저류지토공-되메우기" guid="47d5f8fc-a806-44ae-b399-1adc8bfd5daf"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02M1) 토공시설-중로1류" guid="bb8a9cbf-3c09-4077-b135-20d2f7462ebc">
+            <viewfolder name="(0002) 2" guid="bac7d6df-30cb-4269-97b8-68157abd64d1">
+              <viewfolder name="(A2) 단지토공(도로)" guid="61135752-e9ad-446a-85f4-ecbce253d100">
+                <viewfolder name="(AI) 단지토공(도로)-흙깎기" guid="bc2aa4be-37fe-4b37-aca3-b345425eeae2"/>
+                <viewfolder name="(AM) 단지토공(도로)-흙쌓기" guid="708ebbbe-d009-4ef4-ba43-f1bab8c94260"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0004) 4" guid="28adb752-80c2-4e19-9001-b9ffb1f3e048">
+              <viewfolder name="(A2) 단지토공(도로)" guid="c4439c29-7681-4c59-9916-54319a4573ca">
+                <viewfolder name="(AI) 단지토공(도로)-흙깎기" guid="3984b80a-2842-4d0f-8407-dee4ea84a660"/>
+                <viewfolder name="(AM) 단지토공(도로)-흙쌓기" guid="099c9ab9-efb8-435d-9b64-28c3d205d1f8"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02S2) 토공시설-소로2류" guid="33e623a7-8ddc-495f-8031-06938ec6bc70">
+            <viewfolder name="(0005) 5" guid="4653e5f7-2947-40d7-93cc-f10c98068b39">
+              <viewfolder name="(A2) 단지토공(도로)" guid="0a4a2031-99c5-49d3-933a-f6cf102449e7">
+                <viewfolder name="(AI) 단지토공(도로)-흙깎기" guid="c6d9229c-bd08-4280-8503-f48228e628fe"/>
+                <viewfolder name="(AM) 단지토공(도로)-흙쌓기" guid="844416f8-5343-4dc5-b0c0-aa2b6d7ab475"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02S3) 토공시설-소로3류" guid="6ad5fc9b-c0cf-4f6f-8a60-b4bb4ab6620b">
+            <viewfolder name="(0004) 4" guid="f96d9940-f1ea-4184-845c-338df20bb215">
+              <viewfolder name="(A2) 단지토공(도로)" guid="00d0f0a1-9725-4789-9a12-0c6d0b7acc24">
+                <viewfolder name="(AI) 단지토공(도로)-흙깎기" guid="5b8e41c3-b797-4447-b658-e9eb66f7b4f8"/>
+                <viewfolder name="(AM) 단지토공(도로)-흙쌓기" guid="38f80cb2-22a6-4138-bfd1-b88b88cf48a2"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02Y1) 토공시설-사면(블록)" guid="b7ae8506-fa93-41ed-838f-eaa0e999404e">
+            <viewfolder name="(S019) 사면19" guid="d32c83d9-34af-4e0a-8725-d3637f0d2a48">
+              <viewfolder name="(A2) 단지토공(도로)" guid="b2867e0f-bb02-4f4c-89a5-f21944f93b9e">
+                <viewfolder name="(AC) 단지토공(블록)-비탈면보호공" guid="04c55bc1-9ffa-446a-a1dc-fb5181be884e"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(02Z1) 토공시설-사면(도로)" guid="53ee223c-b326-4d60-9895-3e95b06e760f">
+            <viewfolder name="(S001) 사면1" guid="55f3e399-dad7-426d-ae9f-2828d35feacf">
+              <viewfolder name="(A2) 단지토공(도로)" guid="c77a1136-6955-4957-aa78-4a592204d3bf">
+                <viewfolder name="(AR) 단지토공(도로)-비탈면보호공" guid="3c626c1b-0e4a-48d0-bb27-a95c1379fd29"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(S002) 사면2" guid="cc1de768-ff17-49fa-a24b-1cde4871cbb1">
+              <viewfolder name="(A2) 단지토공(도로)" guid="39499c03-c8cd-4dde-975a-55fcdcfdaddf">
+                <viewfolder name="(AR) 단지토공(도로)-비탈면보호공" guid="b8b5c002-4ebd-45f6-b7fa-38a05d48d9a0"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(S012) 사면12" guid="9b363760-e1d5-428a-87a3-4439a12c6d69">
+              <viewfolder name="(A2) 단지토공(도로)" guid="ac63c40d-7b4c-4ebd-9ba8-16aeb4f07463">
+                <viewfolder name="(AR) 단지토공(도로)-비탈면보호공" guid="65bec1a7-db9f-4933-9272-ec1a7bf9b574"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(S013) 사면13" guid="e7af5b2d-e740-4fb8-bec2-97f0e1dfcbf5">
+              <viewfolder name="(A2) 단지토공(도로)" guid="c79f96c9-a1f8-4bba-bd68-49c2689f43b2">
+                <viewfolder name="(AR) 단지토공(도로)-비탈면보호공" guid="1d2e9dce-9d43-4f99-a8f5-f700514d33bb"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(S014) 사면14" guid="9a73c235-2dad-457d-b6f3-b7831e3c5e98">
+              <viewfolder name="(A2) 단지토공(도로)" guid="9e3670a3-80bc-4745-99f0-e5672bf796ae">
+                <viewfolder name="(AR) 단지토공(도로)-비탈면보호공" guid="cf03590f-9fe8-418b-886e-a9a475a5cb0d"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+        </viewfolder>
+        <viewfolder name="(03) 도로시설" guid="2e1613d5-639b-4e3b-b599-3df4de2ed995">
+          <viewfolder name="(03M1) 도로시설-중로1류" guid="3f5ea320-3076-4a9a-80df-364705667823">
+            <viewfolder name="(0002) 2" guid="1c2996a8-54de-4cad-a1d7-6276233fc121">
+              <viewfolder name="(B2) 포장공" guid="8004a162-4f64-4825-ad7f-ff2320567da6">
+                <viewfolder name="(B5) 포장공-아스팔트콘크리트포장" guid="8c2700e1-f629-4a22-b838-6b719a220cb2"/>
+                <viewfolder name="(B6) 포장공-측구" guid="d177be62-3e1a-4a59-a1c2-972c3b07c317"/>
+                <viewfolder name="(B7) 포장공-보도및기타포장" guid="b2efd882-a2c3-4ecd-b4cf-347b43b17fc5"/>
+                <viewfolder name="(B8) 포장공-경계블록설치" guid="ec49a824-4bc4-4766-b004-2014dd81c045"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0004) 4" guid="44f23579-6659-4866-86f2-37ff11f94a43">
+              <viewfolder name="(B2) 포장공" guid="3fbcb980-09cd-42fe-9e70-56be5f810c18">
+                <viewfolder name="(B5) 포장공-아스팔트콘크리트포장" guid="0338e29a-2b54-4ca7-a7e6-a049c91c45f2"/>
+                <viewfolder name="(B6) 포장공-측구" guid="51450697-8821-446e-9e4e-ef43ac3d3a78"/>
+                <viewfolder name="(B7) 포장공-보도및기타포장" guid="96677f6b-aabf-44fc-8db6-6d5718a19530"/>
+                <viewfolder name="(B8) 포장공-경계블록설치" guid="9707c437-1f6e-4063-8f10-0a589c8bc39d"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(03S2) 도로시설-소로2류" guid="7d000a68-9844-4168-b4b2-0c34c27082bf">
+            <viewfolder name="(0005) 5" guid="944808bc-18eb-467f-82e1-f557c6115919">
+              <viewfolder name="(B2) 포장공" guid="7afe236d-d34f-4d1d-a15e-36fc139c8c5b">
+                <viewfolder name="(B5) 포장공-아스팔트콘크리트포장" guid="44c0caf9-4af5-420e-9461-bb40912e6e2b"/>
+                <viewfolder name="(B6) 포장공-측구" guid="d1efbf30-630b-4072-86c1-a7c99ba8934c"/>
+                <viewfolder name="(B8) 포장공-경계블록설치" guid="bff732d3-a5fe-43d2-80de-80ce1d3fbb07"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(03S3) 도로시설-소로3류" guid="99129bda-634c-4283-b2fa-fcb2052f4821">
+            <viewfolder name="(0004) 4" guid="9f2a2738-7e1f-4ce7-a732-b3da90494694">
+              <viewfolder name="(B2) 포장공" guid="da9a6841-41ec-4a6f-9288-7cb6ba396200">
+                <viewfolder name="(B5) 포장공-아스팔트콘크리트포장" guid="fdaf3465-22f9-4d01-969f-67bfecd58645"/>
+                <viewfolder name="(B6) 포장공-측구" guid="2792f1fd-4cee-4d17-8224-e5de82b62353"/>
+                <viewfolder name="(B8) 포장공-경계블록설치" guid="fa9a9a8d-20f9-4fde-aabd-209c35d1f4dd"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0005) 5" guid="817dc1aa-2b15-4390-8c20-6f672e47bbbf">
+              <viewfolder name="(B2) 포장공" guid="a82747d2-a5ab-4e20-b8de-a94a58473d3f">
+                <viewfolder name="(B5) 포장공-아스팔트콘크리트포장" guid="ac44d678-3a9d-4e51-89ad-10f06541b29b"/>
+                <viewfolder name="(B6) 포장공-측구" guid="2b5f2df2-d810-4f37-82d5-f431f103d845"/>
+                <viewfolder name="(B8) 포장공-경계블록설치" guid="4ac1fab8-0abe-4637-bc03-2337773fca48"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+        </viewfolder>
+        <viewfolder name="(04) 우수시설" guid="40b0729b-ee79-4b99-a0be-ed78a8726aeb">
+          <viewfolder name="(04E0) 우수시설-기타" guid="73dac099-0387-4101-a4d6-96fd3d06a2b1">
+            <viewfolder name="(2124) 2-124" guid="c814ca17-4a4c-4873-9cb7-de6254933e91">
+              <viewfolder name="(C2) 우수공" guid="0c5e4c79-446e-466c-9168-fcdd17d86aea">
+                <viewfolder name="(CB) 우수공-우수암거" guid="03d09683-0787-493e-9a3b-e4bd08902cda"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B201) B-201" guid="9be213ee-d256-45b4-9593-c1aa2190c705">
+              <viewfolder name="(C2) 우수공" guid="bdd12287-dba9-465b-8109-a4f8d22c9535">
+                <viewfolder name="(CB) 우수공-우수암거" guid="b8d4da05-11fd-4415-9103-b40ea39cfd48"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(04M1) 우수시설-중로1류" guid="e4c8135d-c183-4f4a-bded-d08af560aaf2">
+            <viewfolder name="(1203) 1-203" guid="84dba097-951b-4d31-8317-c2542adceb20">
+              <viewfolder name="(C2) 우수공" guid="ad89e512-4960-45b1-95a0-49a9935b0e99">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="73f61ffd-bea9-4fc4-a725-85927e6d82a7"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="25c1ac19-97a5-45ae-9620-59acdc59c6ea"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="7f6c9705-52a4-44fb-b908-4f5029e2ec6c"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="e5fb570c-8c64-4c45-a397-f67b196dafc9"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="982f4f89-7d83-460c-b5c0-d54a21835d73"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(1204) 1-204" guid="91e22751-a8f9-4855-b83e-3a00558b191c">
+              <viewfolder name="(C2) 우수공" guid="4ec351d8-893b-43df-b16c-aca707265797">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="c009cc6c-5adf-4e79-a385-3b9740724f9d"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="6eafbf08-a575-4fb1-bec8-ca78af9fa653"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="8705349d-3dbb-4be0-8dc4-baf61c2a959a"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="1d25ea3b-a11c-4e30-8c37-1494cdc98532"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(2107) 2-107" guid="33b0e09f-d068-4e79-9a06-6a7a9b23886a">
+              <viewfolder name="(C2) 우수공" guid="41858b8d-bc4a-45b5-b591-1978e733d606">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="47fb0ad5-2e76-4974-9e60-e7aadbf239d4"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="d8076b5e-e6ca-45ac-a48f-fb85ca83a543"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="44de2e26-24a7-48bc-8a9e-e6b4c8ed7c42"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="4c644182-3a64-4e97-9a0f-16733a577074"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="e0943867-5600-4ea8-8ee5-6f6ba2ded8e6"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(2108) 2-108" guid="fef8df86-4bc4-4889-9eab-438a4c45b57b">
+              <viewfolder name="(C2) 우수공" guid="5c5066a4-73de-4b7e-8ec0-2e2ec5204c95">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="06b4199b-8a5f-48cd-b583-244768cb1370"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="ddc15d29-b66c-434c-9b1c-08e1e3f8f72b"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="42e427c7-7ebe-40ce-88b3-25865db5b52f"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="3cc36562-dd9e-4bb3-9fb9-f392ebe6f1c0"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="37b9a743-7514-4431-b40f-e5b3696b27d8"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(O011) O-011" guid="d5653a3a-2a43-4301-b0f6-14f62edc1c44">
+              <viewfolder name="(C2) 우수공" guid="e15cb530-ab17-4c1b-8059-96551a768b1f">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="6f877e24-f3db-41df-84fa-1121daaa185e"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="6f8b30e6-3a08-49c4-97a7-ca913c37f1a1"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(O012) O-012" guid="43ed818b-2bda-498f-9abe-071ec92c314d">
+              <viewfolder name="(C2) 우수공" guid="aaf379f1-0a45-41a8-9f0f-24873e066414">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="40221de3-73a9-4be1-9bc1-5614da0848e4"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(O021) O-021" guid="8530ff37-52ba-49e0-af63-3a04610ef08d">
+              <viewfolder name="(C2) 우수공" guid="bbd86f8e-a6b0-4b11-b5bb-6bfd1468c9d2">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="c7b64ed5-57a4-4685-8cde-b767d75b02fc"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(O022) O-022" guid="165a6443-a4c2-4e37-ba43-1ec7532cda5b">
+              <viewfolder name="(C2) 우수공" guid="b667e253-b9ca-4580-9490-b2c965a117eb">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="c492f6ec-7762-4973-8b1a-eedc4ba3e68e"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(04S1) 우수시설-소로1류" guid="3a8871ba-71ee-427d-9d86-71563d05dc68">
+            <viewfolder name="(O011) O-011" guid="35cc94ff-865f-456f-b2e9-cba5bf35e915">
+              <viewfolder name="(C2) 우수공" guid="1785e9d8-778c-49a8-8216-c4e0c8705ec5">
+                <viewfolder name="(C9) 우수공-집수시설" guid="e79ec3f4-d628-4b41-b46f-a281292332e4"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(O021) O-021" guid="5e3df8ef-8fa9-4f3a-99b0-f142e45b46af">
+              <viewfolder name="(C2) 우수공" guid="a9d666ab-a9fe-43e4-8c40-e029da4c5e95">
+                <viewfolder name="(C9) 우수공-집수시설" guid="4979deff-fd3a-47cd-97a8-5fdeaaafb599"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(04S2) 우수시설-소로2류" guid="d9c39541-3fe7-41ae-b270-82a46a5b54bd">
+            <viewfolder name="(1201) 1-201" guid="765d11db-bad7-4626-93f1-4e32ac648fac">
+              <viewfolder name="(C2) 우수공" guid="d46dcd18-b00c-4978-ac37-4fb2460542ee">
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="8ad321ce-4ec5-4d90-9e33-df48e673dba3"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="0cd4d30e-cfa6-4f3e-91df-bfa547a35b23"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(1202) 1-202" guid="b9aac8fa-3108-4eb0-ad7d-be3d4fe60950">
+              <viewfolder name="(C2) 우수공" guid="2da5e2ae-57ed-47bf-8575-497da55deccf">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="fcfbce99-fd43-43cb-b8f9-c002154f1984"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="4f9a5c14-fd00-4d96-9e5e-73cec5c50e51"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="f8bd0fd9-6bf7-4b06-9ac1-43871a199808"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="e843cb96-7ceb-4e88-9bcd-40174dfd41e0"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="90244c62-8573-43ff-aa71-e84a2fa9bcaa"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(04S3) 우수시설-소로3류" guid="fcf6de41-15dc-44da-9027-e2cb68149fbe">
+            <viewfolder name="(1201) 1-201" guid="3c49c2be-eeb5-4db7-9f24-4414703eae40">
+              <viewfolder name="(C2) 우수공" guid="6a0045d5-d74e-4a10-af79-62376d827821">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="16238154-4e35-48f1-b4c2-ecf60867c1b6"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="ae4f8403-2b76-497b-963c-b07c8abee03a"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="ee536b27-ef84-4173-bd99-66e05f220a3d"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="ba508e81-cd41-46e9-9fbf-0ab09bd0bbb1"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="e6a016cd-9f24-4aea-8f5d-4f529607180c"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(2103) 2-103" guid="62f2e919-9d4b-43a7-821c-5169094bf22b">
+              <viewfolder name="(C2) 우수공" guid="bbfc1085-e003-499e-826b-f9164b36225a">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="a63d5286-c7f6-49f5-8b0b-0d62a65afccb"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="5041ca90-3f93-460d-bb97-4ece1a60026f"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="7bb3e49d-6de5-4b0a-98a1-6fed40140ea2"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="81a6c947-aa95-4789-89b4-38cdcbebd84c"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="426c1239-86b1-4384-92cc-fae395b772dc"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(2104) 2-104" guid="504f3009-14af-4bcf-af99-110410f855d4">
+              <viewfolder name="(C2) 우수공" guid="7e5d6dd9-4b3a-4e02-ae11-55a235deb7e1">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="d74edf95-aa9c-4815-be7e-c47620452b9d"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="8ebe7d4d-9961-4bf0-9d82-05e6ef73a774"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="d126382a-3ccb-4125-a5aa-ee1d3e8b7302"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="1752d5f9-d0f5-41ea-97fa-d4fc617acaee"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="1244eae1-0f1c-4608-b037-ac972cdd4b46"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(2105) 2-105" guid="a2ae39e6-f902-4f56-928c-edd852d7b4ea">
+              <viewfolder name="(C2) 우수공" guid="6a6cf288-2843-4050-a47e-d9e1ed98443d">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="f8e8bef1-2264-4d06-9fa0-170c0a9a1aad"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="29f124ea-79d5-4014-becf-ba1cbef87b05"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="5993515f-304d-4dc0-837e-8d40ac758f2a"/>
+                <viewfolder name="(C8) 우수공-우수맨홀" guid="38a8a43f-4a6e-4c0d-969d-e54bb12df4f9"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="89a581b6-8355-48aa-b8e9-44fc3c04e2d1"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(2106) 2-106" guid="cccf5c23-0552-4c77-b892-b886af439ca0">
+              <viewfolder name="(C2) 우수공" guid="1f0747f8-0814-44f3-b2db-9ba3cd49bd59">
+                <viewfolder name="(C5) 우수공-우수관로(본관)" guid="22d1bcae-8d70-4267-87a0-c5527fc3c168"/>
+                <viewfolder name="(C6) 우수공-우수관로(연결관)" guid="c5db1876-2a63-48d8-b73e-0e3f80683a84"/>
+                <viewfolder name="(C7) 우수공-관기초" guid="7265c354-1468-486d-b91b-52082fb287fe"/>
+                <viewfolder name="(C9) 우수공-집수시설" guid="7c1d7422-e059-4a3c-8d10-fb73c299cda8"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+        </viewfolder>
+        <viewfolder name="(05) 오수시설" guid="a1ced60b-d089-42a2-8bee-70eee33b66c0">
+          <viewfolder name="(05M1) 오수시설-중로1류" guid="a338ffd0-c73b-4fbe-baf9-96db51f9e20b">
+            <viewfolder name="(0000) 0-000" guid="c3932d89-2ba2-4c26-b7be-d9deb4420349">
+              <viewfolder name="(D2) 오수공" guid="be7de633-2bfa-4d6c-be0f-99fbe604528e">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="98d97c49-54a5-4add-9505-67d1d85d139b"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B004) B-004" guid="3a6bcea7-314a-41ff-b8df-f0fb43fa5661">
+              <viewfolder name="(D2) 오수공" guid="5b44ea6d-197a-4285-a92a-ec26b3c5e028">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="7345c62b-de9b-4996-8cef-dfde1b20ae9a"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="95a1388f-16df-44c5-b617-fab1078a152f"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="05a76e47-bfd4-4791-b94a-5e1f5d9733e8"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B005) B-005" guid="63362c68-e2ea-408a-8d26-59d349e3bcd5">
+              <viewfolder name="(D2) 오수공" guid="8f7ee0a4-f1c6-4ec2-a6d9-8716ee2e406c">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="2bf8df75-43cd-4a9c-9262-e524eaad0397"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="5d8d6290-26b7-492f-b382-4256963a579e"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B036) B-036" guid="47ba5ff5-8d59-4898-8f58-030c47758e66">
+              <viewfolder name="(D2) 오수공" guid="7627bebf-aa55-419a-8c05-5ec0645cae6a">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="8b1cd551-8025-4a83-afcd-c9289ef7c4c3"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="af6f7006-69cc-4bfd-b9e5-dd9bec7ed0d1"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="70f94989-e78d-4fe1-90f2-d5d2167128cb"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B037) B-037" guid="c91fdeaf-1609-4fcd-88e1-d1cd9e3fcfda">
+              <viewfolder name="(D2) 오수공" guid="c6a3b2dc-72b0-4d73-9827-8734f41f75ab">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="311d8042-43bd-4024-8444-bbff20c68ebb"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="891e4bf4-e8d9-4cbf-8fbc-4e09b160e6a7"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="49e3cfc7-b664-420a-ae53-ee69ba1d7e2b"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B038) B-038" guid="7e4ae2de-81a1-4962-85ab-4fffe892dcb2">
+              <viewfolder name="(D2) 오수공" guid="0e474cd4-a043-4b2f-bbec-1416e6816f3a">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="e2ae3c0f-7b62-4431-9b2d-bc04a83910b4"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="d858574d-e0e0-47c7-90e4-22a9b3034f40"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(05S2) 오수시설-소로2류" guid="29610883-1a31-4246-a3a7-e7adfdc1d71e">
+            <viewfolder name="(0000) 0-000" guid="eca9b8b0-d76e-4a55-af8a-2c3998f48fd2">
+              <viewfolder name="(D2) 오수공" guid="55ed2289-926c-426a-9e5b-08fbd19533a8">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="2dc95264-e417-41a4-b7fc-8262cf1fc673"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B001) B-001" guid="4d6d92e7-cc14-4acc-a35b-17d6a6ac783d">
+              <viewfolder name="(D2) 오수공" guid="ef2d70a5-6a07-4b2b-ab41-652d44cfb067">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="925e9684-148a-4fa6-b06e-af8965d870db"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="764300e4-8520-474f-862d-5b1cf4d91182"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="de3dfe34-ff93-43d2-9444-f99844611b50"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B002) B-002" guid="46b942c3-14a4-44f1-8fad-7f724d1c1670">
+              <viewfolder name="(D2) 오수공" guid="08ea7890-a993-41d0-9b29-587b039e0542">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="a86fb5df-23e1-4792-a479-571a2ef7245f"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="c2719f71-3bb3-4628-8651-272b84bb8a56"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="44b0cb59-e585-4882-8a03-13e3fdf46445"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B003) B-003" guid="e3e3f3ed-5577-4433-8796-9db93148f550">
+              <viewfolder name="(D2) 오수공" guid="7e820e92-7291-40ac-8c5d-f7c918e7f7d1">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="5db4393a-2ce0-45a7-bee9-2451ac6b7564"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="ed688488-3b83-4668-9911-d6c8f63731e8"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(05S3) 오수시설-소로3류" guid="30b90410-0d9b-48c7-a8e3-a57d2d7be6c8">
+            <viewfolder name="(B033) 블럭03(복합C1)" guid="0fa0358e-f9d1-4e54-a205-e9b12c2668ba">
+              <viewfolder name="(D2) 오수공" guid="22189e9c-4670-45be-a6dd-fbcf6e028c9a">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="d7f016f6-8ced-42cd-93ee-5165427de722"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="2dd2c037-fcd4-46eb-ac25-7b5c72796035"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="73e96b44-d86e-4e61-aa55-8f31167ed8df"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B034) B-034" guid="89e928aa-055b-4e4a-a96f-a74941dc4328">
+              <viewfolder name="(D2) 오수공" guid="e869e040-ab3e-490a-b1a3-c45306799f5a">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="d944e052-a6e8-48c3-8fd2-b6b1b6a2e7a6"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="6df536ac-079f-4d15-af22-3a1560b2e0c6"/>
+                <viewfolder name="(D8) 오수공-오수맨홀" guid="30d0f714-e45a-4815-8982-bdd4f5bb479a"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(B035) B-035" guid="1b842786-7338-4e04-a1d0-04a2e70de095">
+              <viewfolder name="(D2) 오수공" guid="bd7335e0-98dd-4584-80f4-68497e6dbd99">
+                <viewfolder name="(D5) 오수공-오수관로(본관)" guid="b6a88c34-22e1-4ace-bf30-d3a94b937cea"/>
+                <viewfolder name="(D7) 오수공-관기초" guid="15b8b5dc-4312-4760-ae35-f49910535fdc"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+        </viewfolder>
+        <viewfolder name="(06) 상수시설" guid="95aae3d6-8d61-402e-b120-e714591942d4">
+          <viewfolder name="(06A1) 상수시설-공기변실" guid="9c4f2602-bced-4a41-ac9f-24d6cf84a5b8">
+            <viewfolder name="(0001) 1" guid="1ce5bbd8-e79e-4dcb-92c9-5c23aa996599">
+              <viewfolder name="(E2) 상수공" guid="aab4e943-f6e7-414a-bcba-778d3b349468">
+                <viewfolder name="(EC) 상수공-변실" guid="38af6db0-f9c8-4db8-8443-fa04335df8cc"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(06F1) 상수시설-소화전" guid="75f29a25-666f-4627-88c5-ecfef4305ac1">
+            <viewfolder name="(0009) 9" guid="c108bca7-9320-43f8-9bae-046cd3970559">
+              <viewfolder name="(E2) 상수공" guid="da987b0f-f218-4a26-9f28-d6bc26d11770">
+                <viewfolder name="(EB) 상수공-소화전" guid="16c3b5d6-495c-43a6-9755-f106c3c38fc8"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0020) 0-020" guid="ef3ef365-e65e-49f2-ad45-5cd7aa7d2f73">
+              <viewfolder name="(E2) 상수공" guid="eb1dbc81-37f9-4b59-b233-db2a65876c79">
+                <viewfolder name="(EB) 상수공-소화전" guid="e54dda22-6739-42c7-b2fb-e755adc59010"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(06M1) 상수시설-중로1류" guid="55d3abd7-9f09-4cd0-b6c4-5eb66549c6aa">
+            <viewfolder name="(0010) 0-010" guid="e6f64aee-1956-4e12-b54a-897372e67762">
+              <viewfolder name="(E2) 상수공" guid="dea86d3c-93e1-47df-80bc-024b507cb7f5">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="020b068f-b51f-483c-8505-b38fcce7b646"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0011) 0-011" guid="3e7c6197-37a6-4803-b1dd-c121431440dc">
+              <viewfolder name="(E2) 상수공" guid="d4b12779-4359-4f34-bc87-b4298432dcca">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="96d0b318-f4fd-4dd2-924c-26bae9a16cc1"/>
+                <viewfolder name="(E6) 상수공-상수관로(분기관)" guid="f3140d27-8275-4de2-a8b4-72042040c2bc"/>
+                <viewfolder name="(E8) 상수공-관기초" guid="048e256b-6a64-4df4-bdc1-4246ce9461c7"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0012) 0-012" guid="4aeed805-fed0-44ac-9cfd-a5306c34ad3c">
+              <viewfolder name="(E2) 상수공" guid="f8f0934b-10e4-48be-b4ab-f44221a0ab27">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="079d645a-e232-4e1f-a0de-247ccc8a123b"/>
+                <viewfolder name="(E6) 상수공-상수관로(분기관)" guid="cf1be240-54aa-4998-be38-e2df4d678b5f"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0A02) 0-A02" guid="c01bb4e6-015b-4361-b428-ddf2bbb00722">
+              <viewfolder name="(E4) 상수공(송수관)" guid="e050750b-13ba-4189-94c9-60ba1aebffef">
+                <viewfolder name="(EH) 상수공(송수관)-송수관로(직관및이형관)" guid="1785b58d-2c91-4593-9f28-c8c3c5a719a7"/>
+                <viewfolder name="(EJ) 상수공(송수관)-관기초" guid="b77bf079-162b-4ae5-a633-21af3582e12b"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(06P1) 상수시설-격점" guid="1273f7c9-b409-463c-9504-a55daa1ceec7">
+            <viewfolder name="(0012) 0-012" guid="eacab726-b6b4-40bb-ac34-88dad093de74">
+              <viewfolder name="(E2) 상수공" guid="b8d69974-7710-4db1-bb02-236e77c8fd69">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="ae838031-7662-4435-a5aa-2403f250279e"/>
+                <viewfolder name="(E7) 상수공-관접합" guid="75eb3634-f1e2-445c-b577-887041103af8"/>
+                <viewfolder name="(E9) 상수공-밸브" guid="5f522319-4570-49f3-ac02-df042138d28a"/>
+                <viewfolder name="(EC) 상수공-변실" guid="a08a6d6d-1438-480b-a61f-053b0d28e02b"/>
+              </viewfolder>
+              <viewfolder name="(E3) 상수부대공" guid="6d684b4f-0363-4120-85c8-14338fe93884">
+                <viewfolder name="(ED) 상수부대공-부대공" guid="bda54acc-58cd-498a-be6a-c2da4cd93ef8"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0013) 0-013" guid="1dd43ddd-e105-4c11-8953-3837f3c81aaf">
+              <viewfolder name="(E2) 상수공" guid="1fbd7120-5d4e-4f47-a50f-21754584bf29">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="60b4caad-8d82-4ea1-92a0-758ac9565cb5"/>
+                <viewfolder name="(E7) 상수공-관접합" guid="e0e42b5e-dc71-45bb-873c-1f7649225fdd"/>
+                <viewfolder name="(E9) 상수공-밸브" guid="cfdd2d8c-b32c-47df-86bb-fbaceac87293"/>
+              </viewfolder>
+              <viewfolder name="(E3) 상수부대공" guid="2cd1c312-56e1-462d-8e96-6767b5486fb8">
+                <viewfolder name="(ED) 상수부대공-부대공" guid="52a585ed-387f-49b3-a2e6-28e2cf1eca0a"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0014) 0-014" guid="86dfa8c0-f51d-42a3-adbe-0ad840fc6759">
+              <viewfolder name="(E2) 상수공" guid="e10a6ca3-b912-462b-b8ad-36f6d3c1b843">
+                <viewfolder name="(E7) 상수공-관접합" guid="e520dc50-ae9f-4fc2-a5e2-4a03c86c7eea"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(06P2) 상수시설-곡관" guid="684c4a0e-d959-46c9-98b0-8dd7ec57b63c">
+            <viewfolder name="(0013) 0-013" guid="b0133617-055e-4082-b433-127246aa808c">
+              <viewfolder name="(E2) 상수공" guid="20515173-2958-4d6e-a556-67f3b150c617">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="9ffc3b33-ad44-44d4-8054-d95a27ebbaee"/>
+                <viewfolder name="(E6) 상수공-상수관로(분기관)" guid="4fa91072-1b42-4f01-9f2f-f63badd832ba"/>
+              </viewfolder>
+            </viewfolder>
+            <viewfolder name="(0020) 0-020" guid="323125f2-6225-4e1b-aa04-52b1458b1c45">
+              <viewfolder name="(E2) 상수공" guid="2601a2f9-1c6f-4dc9-bbb8-c0435de704b0">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="60cf209c-5295-4bed-b1a5-5555cf76bd44"/>
+                <viewfolder name="(E6) 상수공-상수관로(분기관)" guid="9a1e7207-fe1b-40c6-85b0-cf8303f88df8"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(06S2) 상수시설-소로2류" guid="97d51220-7aea-4e8a-87b8-6fce05d91219">
+            <viewfolder name="(0058) 0-058" guid="dd09b07a-8f33-43f6-836f-5a3e03b44661">
+              <viewfolder name="(E2) 상수공" guid="63aedcc3-debd-45e6-913f-d57df1c2a303">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="803e1729-6dcd-4b93-a78f-3e72ce497d19"/>
+                <viewfolder name="(E6) 상수공-상수관로(분기관)" guid="55ecba8f-9b74-4312-8dec-749a6ca368b2"/>
+                <viewfolder name="(E8) 상수공-관기초" guid="c328ff3c-f0d1-4c9e-a0dd-564d76cd4c53"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+          <viewfolder name="(06S3) 상수시설-소로3류" guid="a6c3adcf-91d5-405e-97f5-fd7de9883aad">
+            <viewfolder name="(0057) 0-057" guid="728f3e0f-7e8f-4cfa-b921-68cb3bab830f">
+              <viewfolder name="(E2) 상수공" guid="329d832b-3f79-412b-81e5-0f3648799e97">
+                <viewfolder name="(E5) 상수공-상수관로(직관및이형관)" guid="2d4e1652-779e-4460-8bfa-df2ba33576ab"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+        </viewfolder>
+        <viewfolder name="(09) 교량시설" guid="a3e3ba14-74b9-43c5-9125-88033a0411be">
+          <viewfolder name="(09C1) 복합교" guid="b92304b7-1810-4cba-b5d2-03a9b6d2fe24">
+            <viewfolder name="(0001) 1" guid="86dd34a9-82f0-45dc-bfd0-e809597aeecf">
+              <viewfolder name="(I2) 교량하부공" guid="9a78f0a3-6de9-42b1-b733-145b925e846c">
+                <viewfolder name="(I5) 교량하부공-교대N" guid="d20028fb-776f-4a51-a1ee-ccff7aba3083"/>
+              </viewfolder>
+              <viewfolder name="(I3) 교량상부공" guid="537c8607-dcee-4599-8cb9-5634e1922b01">
+                <viewfolder name="(I8) 교량상부공-거더N" guid="aaf94321-a31e-4471-b873-a4f302814941"/>
+                <viewfolder name="(IE) 교량상부공-교면포장" guid="91081599-2730-40c7-bf93-223e4cb56b7b"/>
+              </viewfolder>
+            </viewfolder>
+          </viewfolder>
+        </viewfolder>
+      </viewfolder>
+    </viewfolder>
+  </selectionsets>
+</exchange>

@@ -1,0 +1,202 @@
+{% extends 'ifc_converter/base.html' %}
+
+{% block title %}작업 #{{ job.pk }} - IFC-UP{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1><i class="bi bi-file-earmark-text"></i> 작업 #{{ job.pk }}</h1>
+        <p class="text-muted">{{ job.created_at|date:"Y년 m월 d일 H:i" }} 생성</p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- 상태 카드 -->
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-header bg-{{ job.get_status_display_class }} text-white">
+                <h5 class="mb-0">상태</h5>
+            </div>
+            <div class="card-body">
+                <h3 class="text-{{ job.get_status_display_class }}">
+                    {{ job.get_status_display }}
+                </h3>
+
+                {% if job.status == 'processing' %}
+                <div class="progress" style="height: 25px;">
+                    <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated"
+                        role="progressbar" style="width: {{ job.progress }}%">
+                        <span id="progress-text">{{ job.progress }}%</span>
+                    </div>
+                </div>
+                {% elif job.status == 'pending' %}
+                <button onclick="executeJob()" class="btn btn-primary w-100 mt-2">
+                    <i class="bi bi-play-fill"></i> 변환 시작
+                </button>
+                {% endif %}
+
+                {% if job.error_message %}
+                <div class="alert alert-danger mt-3">
+                    <strong>오류:</strong> {{ job.error_message }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="col-md-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-bar-chart"></i> 통계</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <h6 class="text-muted">WBS 매핑률</h6>
+                        <h3 id="mapping-rate">
+                            {% if job.mapping_rate %}{{ job.mapping_rate|floatformat:1 }}%{% else %}-{% endif %}
+                        </h3>
+                    </div>
+                    <div class="col-4">
+                        <h6 class="text-muted">최대 트리 깊이</h6>
+                        <h3 id="max-depth">
+                            {% if job.max_depth %}{{ job.max_depth }}{% else %}-{% endif %}
+                        </h3>
+                    </div>
+                    <div class="col-4">
+                        <h6 class="text-muted">총 객체 수</h6>
+                        <h3 id="total-objects">
+                            {% if job.total_objects %}{{ job.total_objects|floatformat:0 }}{% else %}-{% endif %}
+                        </h3>
+                    </div>
+                </div>
+
+                {% if job.get_duration %}
+                <hr>
+                <p class="text-center mb-0">
+                    <i class="bi bi-clock"></i> 소요 시간: <strong>{{ job.get_duration }}</strong>
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 파일 정보 -->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-arrow-up"></i> 입력 파일</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>파일명:</strong> {{ job.get_input_filename }}</p>
+                {% if job.csv_file %}
+                <p><strong>CSV 파일:</strong> {{ job.csv_file.name|default:"-" }}</p>
+                {% endif %}
+                {% if job.xml_file %}
+                <p><strong>XML 파일:</strong> {{ job.xml_file.name|default:"-" }}</p>
+                {% endif %}
+                <p><strong>구분자:</strong> {{ job.delimiter|default:"자동 감지" }}</p>
+                <p><strong>기존 층 유지:</strong> {{ job.keep_old_storeys|yesno:"예,아니오" }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-arrow-down"></i> 출력 파일</h5>
+            </div>
+            <div class="card-body">
+                {% if job.output_file %}
+                <p><strong>파일명:</strong> {{ job.get_output_filename }}</p>
+                <a href="{% url 'job_download' job.pk %}" class="btn btn-success">
+                    <i class="bi bi-download"></i> 다운로드
+                </a>
+                <a href="{% url 'viewer' job.pk %}" class="btn btn-primary ms-2">
+                    <i class="bi bi-box"></i> IFC 뷰어
+                </a>
+                {% else %}
+                <p class="text-muted">변환이 완료되면 다운로드할 수 있습니다.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 검증 보고서 -->
+{% if job.validation_report %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clipboard-check"></i> 검증 보고서</h5>
+            </div>
+            <div class="card-body">
+                <pre class="bg-light p-3 rounded">{{ job.validation_report }}</pre>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- 작업 버튼 -->
+<div class="row">
+    <div class="col-12">
+        <a href="{% url 'job_list' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> 목록으로
+        </a>
+
+        {% if job.status != 'processing' %}
+        <button onclick="deleteJob()" class="btn btn-outline-danger float-end">
+            <i class="bi bi-trash"></i> 삭제
+        </button>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const jobId = {{ job.pk }};
+    let progressInterval;
+
+    function executeJob() {
+        if (confirm('변환 작업을 시작하시겠습니까?')) {
+            window.location.href = "{% url 'job_execute' job.pk %}";
+        }
+    }
+
+    function deleteJob() {
+        if (confirm('정말로 이 작업을 삭제하시겠습니까?')) {
+            window.location.href = "{% url 'job_delete' job.pk %}";
+        }
+    }
+
+    function updateProgress() {
+        $.ajax({
+            url: `/{{ job.pk }}/progress/`,
+            method: 'GET',
+            success: function (data) {
+                if (data.status === 'processing') {
+                    $('#progress-bar').css('width', data.progress + '%');
+                    $('#progress-text').text(data.progress + '%');
+                    $('#mapping-rate').text(data.mapping_rate ? data.mapping_rate.toFixed(1) + '%' : '-');
+                    $('#max-depth').text(data.max_depth || '-');
+                    $('#total-objects').text(data.total_objects || '-');
+                } else if (data.status === 'completed' || data.status === 'failed') {
+                    clearInterval(progressInterval);
+                    location.reload();
+                }
+            }
+        });
+    }
+
+    {% if job.status == 'processing' %}
+    // 2초마다 진행률 업데이트
+    progressInterval = setInterval(updateProgress, 2000);
+    {% endif %}
+</script>
+{% endblock %}
