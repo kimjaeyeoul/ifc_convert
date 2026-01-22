@@ -102,7 +102,7 @@ class XMLMapper:
             for child in children:
                 self._traverse_viewfolder(child, current_path)
 
-    def map_to_ifc(self, wbs_data: List[Dict]) -> List[Dict]:
+    def map_to_ifc(self, wbs_data: List[Dict], **kwargs) -> List[Dict]:
         """
         IFC 객체 리스트에 WBS 경로를 매핑합니다.
         
@@ -154,20 +154,89 @@ class XMLMapper:
             # 예: 객체 이름 "Solid-123", Leaf 이름 "Solid" -> 모호함.
             # 현재는 완전 일치만 우선 적용.
 
-        # Fallback: 매핑되지 않은 객체를 XML 경로에 순차 할당
+        # 해결: 매핑되지 않은 객체는 TreeBuilder에서 "미분류" 노드에 자동 할당됨
+        
+        # 3. Keyword 기반 Fallback (CSV Layer 활용) - 2026-01-22 추가
+        if kwargs.get('csv_mapper'):
+            csv_mapper = kwargs.get('csv_mapper')
+            logger.info("CSV 레이어 키워드를 활용한 추가 매핑 시도...")
+            
+            # GUID -> Keyword 매핑 가져오기
+            keyword_map = csv_mapper.get_layer_keyword_map()
+            
+            if keyword_map:
+                keyword_match_count = 0
+                
+                # XML 경로 중 키워드를 포함하는 경로 미리 인덱싱 (Performance Optimization)
+                # {Keyword: [Path1, Path2, ...]}
+                # 정확도 향상을 위해 XML 경로의 마지막 폴더명(Leaf)과 매칭
+                xml_leaf_map = {}
+                # Debug logging for paths
+                # print(f"DEBUG: Checking {len(self.all_paths)} XML paths for keywords")
+                
+                for path in self.all_paths:
+                    leaf = path.split(' > ')[-1]
+                    # Leaf 이름의 일부를 키워드로 가질 수 있음
+                    pass 
+
+                unmapped_but_found_in_csv = 0
+                
+                for item in wbs_data:
+                    if item.get("wbs_path"):
+                        continue
+                        
+                    guid = item.get("guid")
+                    # Debug: Check one unmapped item
+                    # if unmapped_but_found_in_csv == 0:
+                    #     print(f"DEBUG: Checking unmapped item GUID {guid}")
+
+                    if guid in keyword_map:
+                        keyword = keyword_map[guid]
+                        unmapped_but_found_in_csv += 1
+                        
+                        # 키워드가 XML 경로의 마지막 부분(폴더명)에 포함되는지 확인
+                        # 예: 키워드 "흙쌓기" -> XML "(A7) 단지토공(블록)-흙쌓기"
+                        
+                        # 가장 적합한 경로 찾기
+                        best_path = None
+                        for path in self.all_paths:
+                            leaf = path.split(' > ')[-1]
+                            if keyword in leaf:
+                                best_path = path
+                                # print(f"DEBUG: Match found! Keyword='{keyword}' -> Leaf='{leaf}'")
+                                break # 첫 번째 매칭 사용 (정교화 필요 시 로직 개선)
+                        
+                        if best_path:
+                            item["wbs_path"] = best_path
+                            keyword_match_count += 1
+                        # else:
+                        #     print(f"DEBUG: No XML path matches keyword '{keyword}'")
+                            
+                logger.info(f"키워드 매핑 결과: CSV에 있는 미매핑 항목 {unmapped_but_found_in_csv}개 중 {keyword_match_count}개 추가 매핑됨")
+                mapped_count += keyword_match_count
+
         unmapped_objects = [item for item in wbs_data if not item.get("wbs_path")]
         
-        if unmapped_objects and self.all_paths:
-            all_paths_list = sorted(list(self.all_paths))
-            print(f"DEBUG: {len(unmapped_objects)}개 객체가 매핑되지 않음 - Fallback 적용")
-            
-            # 순환 할당: 각 객체를 XML 경로에 순차적으로 분산
-            for idx, item in enumerate(unmapped_objects):
-                path_index = idx % len(all_paths_list)
-                item["wbs_path"] = all_paths_list[path_index]
-                mapped_count += 1
-            
-            print(f"DEBUG: Fallback으로 {len(unmapped_objects)}개 객체 할당됨")
+        if unmapped_objects:
+            logger.warning(f"⚠️ {len(unmapped_objects)}개 객체가 XML에 매핑되지 않았습니다.")
+            logger.warning(f"   이 객체들은 '미분류' 폴더에 배치됩니다.")
+            logger.info(f"   매핑 개선을 위해 다음을 확인하세요:")
+            logger.info(f"   1. XML과 IFC 파일이 같은 모델에서 추출되었는지")
+            logger.info(f"   2. 객체 이름이 XML의 폴더 이름과 일치하는지")
+            logger.info(f"   3. GUID가 올바르게 변환되었는지")
+        
+        # 기존 Fallback 로직 (주석 처리됨)
+        # if unmapped_objects and self.all_paths:
+        #     all_paths_list = sorted(list(self.all_paths))
+        #     print(f"DEBUG: {len(unmapped_objects)}개 객체가 매핑되지 않음 - Fallback 적용")
+        #     
+        #     # 순환 할당: 각 객체를 XML 경로에 순차적으로 분산
+        #     for idx, item in enumerate(unmapped_objects):
+        #         path_index = idx % len(all_paths_list)
+        #         item["wbs_path"] = all_paths_list[path_index]
+        #         mapped_count += 1
+        #     
+        #     print(f"DEBUG: Fallback으로 {len(unmapped_objects)}개 객체 할당됨")
         
         if mapped_count > 0:
             logger.info(f"XML 매핑 완료: {mapped_count}개 객체 매핑됨")

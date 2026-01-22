@@ -131,8 +131,13 @@ def download_result(request, pk):
     if not os.path.exists(file_path):
         raise Http404('파일을 찾을 수 없습니다.')
     
+    filename = job.get_output_filename()
+    
+    # 한글 파일명 처리를 위한 인코딩
+    from django.utils.encoding import escape_uri_path
+    
     response = FileResponse(open(file_path, 'rb'))
-    response['Content-Disposition'] = f'attachment; filename="{job.get_output_filename()}"'
+    response['Content-Disposition'] = f'attachment; filename="{escape_uri_path(filename)}"; filename*=UTF-8\'\'{escape_uri_path(filename)}'
     
     return response
 
@@ -146,6 +151,8 @@ def delete_job(request, pk):
         job.input_file.delete()
     if job.csv_file:
         job.csv_file.delete()
+    if job.xml_file:
+        job.xml_file.delete()
     if job.output_file:
         job.output_file.delete()
     
@@ -184,6 +191,11 @@ def get_element_properties(request, job_id, express_id):
         except:
             return JsonResponse({'error': 'Element not found'}, status=404)
         
+        # WBS 폴더(IfcBuildingStorey, IfcGroup)인지 확인
+        if element.is_a("IfcBuildingStorey") or element.is_a("IfcGroup"):
+            # WBS 폴더 집계 정보 생성
+            return get_wbs_folder_summary(element, model)
+
         # 각 탭 데이터 수집
         property_mgr = PropertyManager(model)
         classification_mgr = ClassificationManager(model)
@@ -398,17 +410,26 @@ def get_model_tree(request, job_id):
             
             # 1. 하위 공간 (예: Building -> Storey)
             decomposed_children = get_decomposes(element)
+            # 이름순 정렬
+            decomposed_children.sort(key=lambda x: x.Name if x.Name else "")
+            
             for child in decomposed_children:
                 node['children'].append(build_tree(child))
                 
             # 2. 포함된 요소 (예: Storey -> Wall)
             # 재귀적으로 호출하여 하위 부품(Assembly 등)도 탐색
             contained_elements = get_contains(element)
+            # 이름순 정렬
+            contained_elements.sort(key=lambda x: x.Name if x.Name else "")
+            
             for el in contained_elements:
                  node['children'].append(build_tree(el))
 
             # 3. 그룹핑된 요소 (예: Group -> Element) [NEW]
             grouped_elements = get_grouped(element)
+            # 이름순 정렬
+            grouped_elements.sort(key=lambda x: x.Name if x.Name else "")
+            
             for el in grouped_elements:
                 node['children'].append(build_tree(el))
                 
@@ -452,3 +473,111 @@ def get_model_tree(request, job_id):
         
     except Exception as e:
         return JsonResponse({'error': str(e)}, status=500)
+
+
+def get_wbs_folder_summary(element, model):
+    """WBS 폴더(층/그룹)의 집계 정보 생성"""
+    
+    # 1. 모든 하위 객체 재귀적 수집
+    products = []
+    
+    def collect_products(spatial_element):
+        # 1. 직접 포함된 요소 (ContainsElements)
+        if hasattr(spatial_element, "ContainsElements"):
+            for rel in spatial_element.ContainsElements:
+                products.extend(rel.RelatedElements)
+        
+        # 2. 그룹핑된 요소 (IsGroupedBy)
+        if hasattr(spatial_element, "IsGroupedBy"):
+            for rel in spatial_element.IsGroupedBy:
+                # 그룹 멤버는 Product일 수도 있고 다른 것일 수도 있음
+                products.extend([o for o in rel.RelatedObjects if o.is_a("IfcProduct")])
+
+        # 3. 하위 공간/분해 요소 (IsDecomposedBy)
+        if hasattr(spatial_element, "IsDecomposedBy"):
+            for rel in spatial_element.IsDecomposedBy:
+                for child in rel.RelatedObjects:
+                    collect_products(child)
+                    
+    collect_products(element)
+    
+    total_count = len(products)
+    
+    # 2. 타입별 개수 집계
+    type_counts = {}
+    for p in products:
+        t = p.is_a()
+        type_counts[t] = type_counts.get(t, 0) + 1
+        
+    # 3. 물량 합계 계산
+    quantity_mgr = QuantityManager(model)
+    
+    # 주요 물량 4가지
+    total_quantities = {
+        'Length': 0.0,
+        'GrossArea': 0.0,
+        'NetVolume': 0.0,
+        'Weight': 0.0
+    }
+    
+    # 단위 (대표값)
+    units = {'Length': 'm', 'GrossArea': 'm²', 'NetVolume': 'm³', 'Weight': 'kg'}
+    
+    for p in products:
+        q = quantity_mgr._get_element_quantities(p)
+        
+        # 매핑
+        # Length
+        for key in ['Length', '길이', 'Height', '높이']:
+            if key in q:
+                total_quantities['Length'] += q[key]
+                break
+        # Area
+        for key in ['GrossArea', 'Area', '면적', '연면적']:
+            if key in q:
+                total_quantities['GrossArea'] += q[key]
+                break
+        # Volume
+        for key in ['NetVolume', 'Volume', '부피', '체적']:
+            if key in q:
+                total_quantities['NetVolume'] += q[key]
+                break
+        # Weight
+        for key in ['Weight', '무게', '중량']:
+            if key in q:
+                total_quantities['Weight'] += q[key]
+                break
+
+    # 4. 응답 구성 (단일 객체 API와 호환 유지)
+    # Common 탭에 폴더 정보 표시
+    common_info = {
+        'Name': element.Name,
+        'Tag': f"WBS Folder ({total_count} items)",
+        'Class': element.is_a(),
+        'GlobalId': element.GlobalId,
+        'ExpressID': element.id()
+    }
+    
+    # Classification 탭에 타입 분포 표시
+    class_info = {
+        '총 객체 수': str(total_count),
+        '_title': '객체 타입 분포'
+    }
+    for t, c in sorted(type_counts.items(), key=lambda x: x[1], reverse=True)[:10]:
+        class_info[t] = f"{c} ea"
+        
+    # Quantities 탭에 합계 표시
+    qty_info = {}
+    if total_quantities['Length'] > 0: qty_info['Total Length'] = total_quantities['Length']
+    if total_quantities['GrossArea'] > 0: qty_info['Total Area'] = total_quantities['GrossArea']
+    if total_quantities['NetVolume'] > 0: qty_info['Total Volume'] = total_quantities['NetVolume']
+    if total_quantities['Weight'] > 0: qty_info['Total Weight'] = total_quantities['Weight']
+    
+    return JsonResponse({
+        'common': common_info,
+        'classification': class_info,
+        'specification': {}, # 폴더 자체 속성은 생략
+        'information': {'Type': 'WBS Group', 'Items': total_count},
+        'quantities': qty_info,
+        'summary': {}
+    })

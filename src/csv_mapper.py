@@ -56,32 +56,51 @@ class CSVMapper:
             self.df.columns = [c.replace('\n', ' ').strip() for c in self.df.columns]
             logger.info(f"컬럼 정규화 완료: {list(self.df.columns)}")
 
+    def _find_column(self, candidates: List[str]) -> Optional[str]:
+        """
+        주어진 후보군 중 실제 존재하는 컬럼명을 찾습니다. (대소문자 무시, 부분 일치)
+        """
+        if self.df is None:
+            return None
+            
+        columns_lower = {c.lower(): c for c in self.df.columns}
+        
+        for candidate in candidates:
+            cand_lower = candidate.lower()
+            # 1. 완전 일치 (대소문자 무시)
+            if cand_lower in columns_lower:
+                return columns_lower[cand_lower]
+            
+            # 2. 부분 일치 (컬럼명에 후보군이 포함되는 경우)
+            for col_lower, col_orig in columns_lower.items():
+                if cand_lower in col_lower:
+                    return col_orig
+        return None
+
     def update_names_from_csv(self, wbs_data: List[Dict], guid_column: str = "GUID", name_column: str = "Name") -> List[Dict]:
         """
-        CSV 데이터를 사용하여 IFC 객체의 이름을 업데이트합니다. (Navis Item 등 일반 이름 해결용)
-        
-        Args:
-            wbs_data: WBS 데이터 리스트
-            guid_column: CSV의 GUID 컬럼명 (부분 일치 허용)
-            name_column: CSV의 이름 컬럼명 (부분 일치 허용)
+        CSV 데이터를 사용하여 IFC 객체의 이름을 업데이트합니다.
         """
         if self.df is None:
             self.load_csv()
         
-        # 컬럼 정규화 확인
         self.normalize_columns()
         
-        # 실제 컬럼명 찾기 (부분 일치)
-        real_guid_col = next((c for c in self.df.columns if guid_column in c), None)
-        real_name_col = next((c for c in self.df.columns if name_column in c and "재질" not in c), None)
+        # GUID 및 Name 컬럼 후보군
+        guid_candidates = [guid_column, "GlobalId", "객체ID", "GUID", "Guid"]
+        name_candidates = [name_column, "이름", "객체명", "Item Name", "Name"]
+        
+        real_guid_col = self._find_column(guid_candidates)
+        real_name_col = self._find_column(name_candidates)
         
         if not real_guid_col or not real_name_col:
-            logger.warning(f"이름 업데이트 실패: GUID({guid_column}) 또는 Name({name_column}) 컬럼을 찾을 수 없습니다.")
+            # 로그에 후보군 정보 포함
+            logger.warning(f"이름 업데이트 실패: 컬럼을 찾을 수 없음. (GUID 후보: {guid_candidates}, Name 후보: {name_candidates})")
+            logger.warning(f"현재 CSV 컬럼: {list(self.df.columns)}")
             return wbs_data
             
         logger.info(f"CSV 이름 매핑 시작 (GUID: {real_guid_col}, Name: {real_name_col})")
         
-        # 매핑 딕셔너리 생성
         guid_map = {}
         for _, row in self.df.iterrows():
             g = row.get(real_guid_col)
@@ -94,16 +113,12 @@ class CSVMapper:
             guid = item['guid']
             if guid in guid_map:
                 new_name = guid_map[guid]
-                # 리스트의 이름 업데이트
                 item['name'] = new_name
-                
-                # 실제 IFC 객체 이름 업데이트 (중요: Viewer에 반영되도록)
                 if 'element' in item and item['element']:
                     try:
                         item['element'].Name = new_name
                     except:
                         pass
-                        
                 updated_count += 1
                 
         logger.info(f"이름 업데이트 완료: {updated_count}개 객체 변경됨")
@@ -115,263 +130,101 @@ class CSVMapper:
                    wbs_column: str = "Set") -> List[Dict]:
         """
         CSV 데이터를 IFC 객체에 매핑합니다.
-        
-        Args:
-            wbs_data: analyzer.py에서 추출한 WBS 데이터
-            guid_column: CSV의 GUID 컬럼명
-            name_column: CSV의 이름 컬럼명
-            wbs_column: CSV의 WBS/Set 컬럼명
-            
-        Returns:
-            WBS 경로가 업데이트된 wbs_data
         """
         if self.df is None:
             self.load_csv()
         
         logger.info("CSV 데이터 매핑 시작...")
         
+        guid_candidates = [guid_column, "GlobalId", "객체ID", "GUID"]
+        name_candidates = [name_column, "이름", "객체명", "Name"]
+        wbs_candidates = [wbs_column, "WBS", "Set", "초기 WBS 경로"]
+        
+        real_guid_col = self._find_column(guid_candidates)
+        real_name_col = self._find_column(name_candidates)
+        real_wbs_col = self._find_column(wbs_candidates)
+        
         # GUID 기반 매핑
         csv_guid_map = {}
-        if guid_column in self.df.columns and wbs_column in self.df.columns:
+        if real_guid_col and real_wbs_col:
             for _, row in self.df.iterrows():
-                guid = row.get(guid_column)
-                wbs = row.get(wbs_column)
+                guid = row.get(real_guid_col)
+                wbs = row.get(real_wbs_col)
                 if pd.notna(guid) and pd.notna(wbs):
                     csv_guid_map[str(guid)] = str(wbs)
         
-        # Name 기반 매핑 (GUID가 없을 경우)
+        # Name 기반 매핑
         csv_name_map = {}
-        if name_column in self.df.columns and wbs_column in self.df.columns:
+        if real_name_col and real_wbs_col:
             for _, row in self.df.iterrows():
-                name = row.get(name_column)
-                wbs = row.get(wbs_column)
+                name = row.get(real_name_col)
+                wbs = row.get(real_wbs_col)
                 if pd.notna(name) and pd.notna(wbs):
                     csv_name_map[str(name)] = str(wbs)
         
-        # WBS 데이터 업데이트
         mapped_count = 0
         for item in wbs_data:
             if item["wbs_path"]:
-                # 이미 WBS 경로가 있으면 스킵
                 continue
             
-            # GUID로 먼저 시도
             guid = item["guid"]
             if guid in csv_guid_map:
                 item["wbs_path"] = csv_guid_map[guid]
                 mapped_count += 1
                 continue
             
-            # Name으로 시도
             name = item.get("name")
             if name and name in csv_name_map:
                 item["wbs_path"] = csv_name_map[name]
                 mapped_count += 1
         
         logger.info(f"CSV 매핑 완료: {mapped_count}개 객체 매핑됨")
-        
         return wbs_data
-    
-    def create_property_sets(
-        self,
-        wbs_data: List[Dict],
-        property_manager: Any,
-        guid_column: str = "GUID",
-        pset_name: str = "Pset_Custom_Properties"
-    ) -> int:
+
+    def get_layer_keyword_map(self, guid_column: str = "GUID", layer_column: str = "항목 도면층") -> Dict[str, str]:
         """
-        CSV 데이터를 PropertySet으로 변환합니다.
-        
-        Args:
-            wbs_data: WBS 데이터 리스트
-            property_manager: PropertyManager 인스턴스
-            guid_column: GUID 컬럼명
-            pset_name: PropertySet 이름
-            
-        Returns:
-            생성된 PropertySet 개수
+        '항목 도면층' 컬럼에서 키워드(마지막 단어)를 추출하여 매핑 정보를 생성합니다.
         """
         if self.df is None:
             self.load_csv()
+            
+        self.normalize_columns()
         
-        logger.info("CSV → PropertySet 변환 시작...")
+        guid_candidates = [guid_column, "GlobalId", "객체ID", "GUID"]
+        layer_candidates = [layer_column, "Layer", "도면층", "Product Layer"]
         
-        # GUID로 CSV 데이터 인덱싱
-        if guid_column not in self.df.columns:
-            logger.error(f"GUID 컬럼을 찾을 수 없음: {guid_column}")
-            return 0
+        real_guid_col = self._find_column(guid_candidates)
+        real_layer_col = self._find_column(layer_candidates)
         
-        csv_data_map = {}
+        if not real_guid_col or not real_layer_col:
+            logger.warning(f"레이어 키워드 매핑 실패: 컬럼을 찾을 수 없음. (GUID 후보: {guid_candidates}, Layer 후보: {layer_candidates})")
+            logger.warning(f"현재 CSV 컬럼: {list(self.df.columns)}")
+            return {}
+            
+        keyword_map = {}
+        
         for _, row in self.df.iterrows():
-            guid = row.get(guid_column)
-            if pd.notna(guid):
-                csv_data_map[str(guid)] = row.to_dict()
-        
-        created_count = 0
-        
-        # WBS 데이터를 순회하며 PropertySet 생성
-        for item in wbs_data:
-            guid = item.get("guid")
-            element = item.get("element")  # IFC 요소 객체
+            guid = row.get(real_guid_col)
+            layer = row.get(real_layer_col)
             
-            if not element or guid not in csv_data_map:
-                continue
-            
-            # CSV 행 데이터
-            csv_row = csv_data_map[guid]
-            
-            # 속성 딕셔너리 생성
-            properties = self.map_columns_to_properties(csv_row)
-            
-            if properties:
-                try:
-                    # PropertySet 생성
-                    property_manager.create_property_set(
-                        element,
-                        pset_name,
-                        properties
-                    )
-                    created_count += 1
-                except Exception as e:
-                    logger.error(f"PropertySet 생성 실패 (GUID: {guid}): {e}")
-        
-        logger.info(f"PropertySet 생성 완료: {created_count}개")
-        return created_count
-    
-    def map_columns_to_properties(
-        self,
-        row: Dict[str, Any],
-        exclude_columns: Optional[List[str]] = None
-    ) -> Dict[str, Any]:
-        """
-        CSV 행의 컬럼을 속성 딕셔너리로 변환합니다.
-        
-        Args:
-            row: CSV 행 딕셔너리
-            exclude_columns: 제외할 컬럼 리스트
-            
-        Returns:
-            {속성명: 값} 딕셔너리
-        """
-        if exclude_columns is None:
-            # 기본 제외 컬럼 (시스템 컬럼)
-            exclude_columns = [
-                "GUID", "GlobalId", "ExpressID", "Name", "Set",
-                "Type", "Class", "ObjectType"
-            ]
-        
-        properties = {}
-        
-        for column, value in row.items():
-            # 제외 컬럼 스킵
-            if column in exclude_columns:
-                continue
-            
-            # NaN 값 스킵
-            if pd.isna(value):
-                continue
-            
-            # 값 타입 정리
-            if isinstance(value, (np.integer, np.floating)):
-                value = float(value)
-            elif isinstance(value, str):
-                value = value.strip()
-                if not value:  # 빈 문자열 스킵
-                    continue
-            
-            properties[column] = value
-        
-        return properties
-    
-    def detect_classification_columns(self) -> List[str]:
-        """
-        CSV에서 분류체계 관련 컬럼을 감지합니다.
-        
-        Returns:
-            분류체계 컬럼 리스트
-        """
-        if self.df is None:
-            self.load_csv()
-        
-        classification_keywords = [
-            "업무분야", "시설분류", "공종", "분류",
-            "classification", "category", "type",
-            "대공종", "중공종", "소공종"
-        ]
-        
-        classification_columns = []
-        
-        for column in self.df.columns:
-            column_lower = column.lower()
-            for keyword in classification_keywords:
-                if keyword in column_lower:
-                    classification_columns.append(column)
-                    break
-        
-        if classification_columns:
-            logger.info(f"분류체계 컬럼 감지: {classification_columns}")
-        else:
-            logger.warning("분류체계 컬럼을 찾을 수 없습니다.")
-        
-        return classification_columns
-    
-    def extract_classification_data(
-        self,
-        row: Dict[str, Any]
-    ) -> Dict[str, str]:
-        """
-        CSV 행에서 분류체계 데이터를 추출합니다.
-        
-        Args:
-            row: CSV 행 딕셔너리
-            
-        Returns:
-            분류체계 데이터 딕셔너리
-        """
-        classification_data = {}
-        
-        # 한국형 BIM 분류체계 7단계
-        classification_levels = [
-            "업무분야",
-            "시설분류대", "시설분류(대)",
-            "시설분류중", "시설분류(중)",
-            "시설분류소", "시설분류(소)",
-            "대공종",
-            "중공종",
-            "소공종"
-        ]
-        
-        for level in classification_levels:
-            if level in row and pd.notna(row[level]):
-                # 표준 이름으로 정규화
-                standard_name = level.replace("(", "").replace(")", "")
-                classification_data[standard_name] = str(row[level]).strip()
-        
-        return classification_data
-    
-    def analyze_csv_structure(self) -> Dict:
-        """
-        CSV 파일 구조를 분석합니다.
-        
-        Returns:
-            구조 정보 딕셔너리
-        """
-        if self.df is None:
-            self.load_csv()
-        
-        analysis = {
-            "total_rows": len(self.df),
-            "columns": list(self.df.columns),
-            "dtypes": self.df.dtypes.to_dict(),
-            "null_counts": self.df.isnull().sum().to_dict(),
-            "sample_rows": self.df.head(5).to_dict('records')
-        }
-        
-        logger.info(f"CSV 구조 분석:\n"
-                   f"  - 총 행수: {analysis['total_rows']}\n"
-                   f"  - 컬럼: {analysis['columns']}")
-        
-        return analysis
+            if pd.notna(guid) and pd.notna(layer):
+                # 레이어 이름 처리 (예: "01-Civil-Road-보조기층" -> "보조기층")
+                layer_str = str(layer).strip()
+                
+                # 구분자로 분리 (하이픈, 언더바, 공백 등)
+                # 가장 마지막 부분이 키워드가 될 가능성이 높음
+                if '-' in layer_str:
+                    keyword = layer_str.split('-')[-1].strip()
+                elif '_' in layer_str:
+                    keyword = layer_str.split('_')[-1].strip()
+                else:
+                    keyword = layer_str
+                    
+                if keyword:
+                    keyword_map[str(guid)] = keyword
+                    
+        logger.info(f"레이어 키워드 매핑 생성 완료: {len(keyword_map)}개 항목")
+        return keyword_map
 
 
 if __name__ == "__main__":

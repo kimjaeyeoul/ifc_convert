@@ -85,6 +85,9 @@
                         <i class="bi bi-download"></i>
                     </a>
                     {% endif %}
+                    <a href="{% url 'job_delete' job.pk %}" class="btn btn-sm btn-outline-danger" title="삭제" onclick="return confirm('정말 이 작업을 삭제하시겠습니까?');">
+                        <i class="bi bi-trash"></i>
+                    </a>
                 </td>
             </tr>
             {% endfor %}

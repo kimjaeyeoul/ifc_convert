@@ -131,7 +131,26 @@ class IFCViewer {
 
     selectElement(mesh, instanceId = null) {
         // 호환성 유지용 메서드
-        this.highlightElements([{ mesh, instanceId }]);
+        const targets = [{ mesh, instanceId }];
+        this.highlightElements(targets);
+
+        // 속성 로딩 및 UI 업데이트 (단일 클릭 시)
+        let expressID = null;
+        if (mesh.fragment && mesh.fragment.ids && mesh.fragment.ids.size > 0 && instanceId !== null) {
+            const idStr = mesh.fragment.getItemID(instanceId);
+            if (idStr) expressID = Number(idStr);
+        }
+        if (!expressID) expressID = this.getExpressIdFromMesh(mesh);
+
+        if (expressID) {
+            if (this.propertiesCache && this.propertiesCache.has(expressID)) {
+                this.updateUI(this.propertiesCache.get(expressID));
+            } else {
+                this.loadProperties(expressID);
+            }
+            // Highlight Summary (Type based)
+            this.highlightSummaryType(mesh);
+        }
     }
 
 
@@ -220,7 +239,7 @@ class IFCViewer {
         this.highlightMultipleByIds([expressID]);
     }
 
-    highlightMultipleByIds(ids, guids = []) {
+    highlightMultipleByIds(ids, guids = [], loadProps = true) {
         if (!this.model) return;
         if (!this.meshCache) this.buildMeshCache();
 
@@ -249,9 +268,6 @@ class IFCViewer {
                     for (let i = 0; i < mesh.count; i++) {
                         const itemId = mesh.fragment.getItemID(i);
                         if (uniqueIds.has(Number(itemId))) {
-                            // 같은 메쉬 내에 여러 인스턴스가 선택될 수 있음
-                            // targets 구조를 { mesh, instanceIds: [] } 로 하면 좋겠지만, 
-                            // 기존 로직과 호환성을 위해 { mesh, instanceId }를 여러개 넣음
                             targets.push({ mesh, instanceId: i });
                         }
                     }
@@ -265,21 +281,34 @@ class IFCViewer {
         if (targets.length > 0) {
             console.log(`🎯 트리 선택: ${targets.length}개 요소 하이라이트`);
             this.highlightElements(targets);
+
+            // 속성 로딩 (옵션)
+            if (loadProps) {
+                // ExpressID 찾기 (FragmentMesh 지원)
+                let expressID = null;
+                const first = targets[0];
+                const mesh = first.mesh;
+
+                // ... (기존 ExpressID 찾기 로직 재사용)
+                if (mesh.fragment && mesh.fragment.ids && mesh.fragment.ids.size > 0 && first.instanceId !== null) {
+                    const idStr = mesh.fragment.getItemID(first.instanceId);
+                    if (idStr) expressID = Number(idStr);
+                }
+                if (!expressID) expressID = this.getExpressIdFromMesh(mesh);
+
+                if (expressID) {
+                    if (this.propertiesCache && this.propertiesCache.has(expressID)) {
+                        this.updateUI(this.propertiesCache.get(expressID));
+                    } else {
+                        this.loadProperties(expressID);
+                    }
+                    // Highlight Summary (Type based)
+                    this.highlightSummaryType(mesh);
+                }
+            }
         } else {
             console.warn(`⚠️ 선택된 요소가 3D 모델에 없습니다.`);
-            console.log(`   - 요청된 IDs (Total: ${uniqueIds.size}):`, Array.from(uniqueIds).slice(0, 10));
-            console.log(`   - 요청된 GUIDs (Total: ${guids ? guids.length : 0}):`, guids ? guids.slice(0, 5) : []);
-
-            if (guids && guids.length > 0) {
-                const sampleGUID = guids[0];
-                const mappedID = this.guidCache.get(sampleGUID);
-                console.log(`   - Debug Lookup: GUID '${sampleGUID}' -> ID '${mappedID}'`);
-                console.log(`   - Is ID in MeshCache? ${this.meshCache.has(mappedID)}`);
-            }
-
-            console.log(`   - GUID Cache Size: ${this.guidCache.size}`);
-            console.log(`   - Mesh Cache Keys Sample (First 5):`, Array.from(this.meshCache.keys()).slice(0, 5));
-            console.log(`   - GUID Cache Values Sample (First 5):`, Array.from(this.guidCache.values()).slice(0, 5));
+            // ... (logging omitted)
         }
     }
 
@@ -322,31 +351,25 @@ class IFCViewer {
                 }
             }
         }
+        // highlightElements에서는 더 이상 UI 업데이트 로직을 
+        // 자동으로 호출하지 않도록 위로 이동시킴 (highlightMultipleByIds로)
+        // 하지만 단일 선택(클도) 호환성을 위해 selectElement -> highlightElements 경로는?
+        // selectElement -> highlightElements를 호출하므로, 
+        // 여기서 UI 업데이트를 제거하면 클릭 선택 시 UI가 업데이트 안됨.
 
-        // 첫 번째 요소로 Tab 업데이트 (대표)
-        if (targets.length > 0) {
-            // ExpressID 찾기 (FragmentMesh 지원)
-            let expressID = null;
-            const first = targets[0];
-            const mesh = first.mesh;
+        // 해결책: highlightElements를 순수 색상 변경용으로 두고,
+        // UI 업데이트는 호출자가 담당하도록 리팩토링이 이상적.
+        // 여기서는 highlightMultipleByIds 내에서 loadProps 체크하고 있으므로
+        // highlightElements 함수 내의 UI 업데이트 부분을 제거하고,
+        // selectElement 등 다른 호출자도 수정해야 함.
 
-            // ... (기존 ExpressID 찾기 로직 재사용)
-            if (mesh.fragment && mesh.fragment.ids && mesh.fragment.ids.size > 0 && first.instanceId !== null) {
-                const idStr = mesh.fragment.getItemID(first.instanceId);
-                if (idStr) expressID = Number(idStr);
-            }
-            if (!expressID) expressID = this.getExpressIdFromMesh(mesh);
+        // 그러나 안전한 변경을 위해:
+        // highlightMultipleByIds가 원래 로직을 덮어쓰고 있는데
+        // highlightElements가 호출되면 무조건 UI 업데이트를 하던 기존 로직이 있음.
+        // highlightMultipleByIds에서 highlightElements를 호출하면 UI업데이트가 일어남.
 
-            if (expressID) {
-                if (this.propertiesCache && this.propertiesCache.has(expressID)) {
-                    this.updateUI(this.propertiesCache.get(expressID));
-                } else {
-                    this.loadProperties(expressID);
-                }
-                // Highlight Summary (Type based)
-                this.highlightSummaryType(mesh);
-            }
-        }
+        // 따라서 highlightElements 함수 내의 UI 업데이트 블록을 제거해야 함.
+        // 그리고 selectElement에서 UI 업데이트를 호출해주어야 함.
     }
 
     async loadIFC(url) {
@@ -667,7 +690,12 @@ class IFCViewer {
                 // GUID만 사용하여 하이라이트
                 if (guids.length > 0) {
                     console.log(`🎯 수집된 GUIDs: ${guids.length}개`);
-                    this.highlightMultipleByIds([], guids);
+                    // loadProps = false: 자식 객체들의 속성을 로드하지 않음
+                    this.highlightMultipleByIds([], guids, false);
+
+                    // 대신 선택된 WBS 노드(폴더)의 속성을 로드
+                    console.log(`📂 WBS 폴더 정보 로드: ${data.node.text} (ID: ${data.node.id})`);
+                    this.loadProperties(data.node.id);
                 } else {
                     console.warn('⚠️ 선택된 노드와 하위 노드에 GlobalId가 없습니다.');
                 }

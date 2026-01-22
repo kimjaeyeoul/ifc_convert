@@ -45,13 +45,15 @@ def execute_conversion(job_id):
         model = analyzer.load_ifc()
         wbs_data = analyzer.extract_wbs_data()
         
-        # CSV 파일이 있다면 이름을 우선 업데이트 (Navis Item -> 실제 이름)
+        # CSV 매퍼 초기화
+        csv_mapper = None
         if csv_path and os.path.exists(csv_path):
             try:
                 csv_mapper = CSVMapper(csv_path)
+                # 이름을 우선 업데이트 (Navis Item -> 실제 이름)
                 wbs_data = csv_mapper.update_names_from_csv(wbs_data)
             except Exception as e:
-                print(f"CSV Name Update Failed: {e}")
+                print(f"CSV Mapper Init/Update Failed: {e}")
         
         # 2단계: CSV/XML 매핑
         job.progress = 50
@@ -91,12 +93,11 @@ def execute_conversion(job_id):
         if xml_path:
             print(f"XML file matched: {xml_path}")
             xml_mapper = XMLMapper(xml_path)
-            wbs_data = xml_mapper.map_to_ifc(wbs_data)
+            # csv_mapper 전달하여 Fallback 로직 활성화
+            wbs_data = xml_mapper.map_to_ifc(wbs_data, csv_mapper=csv_mapper)
         
-        # CSV 매핑 (선택 사항)
-        if csv_path:
-            csv_mapper = CSVMapper(csv_path)
-            csv_mapper.load_csv()
+        # CSV 직접 매핑 (선택 사항 - XML 매핑이 안된 건들에 대해)
+        if csv_mapper:
             wbs_data = csv_mapper.map_to_ifc(wbs_data)
 
         # 통계 계산 및 저장 (모든 매핑 완료 후)
